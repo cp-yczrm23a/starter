@@ -1,0 +1,1092 @@
+# X profile categories (the real list, from the kit's own doc)
+
+Never invent a category. Pick ONLY from this list, spelled exactly as written here.
+To search it, grep this file (one category per line below). Source: the kit's X categories document.
+Note: a few entries may have been split by line wraps in the source PDF; if a pick looks cut off, say so and offer the nearest full match.
+
+## The list
+- Content strategist
+- Entertainment & Recreation
+- Event Venue
+- Dance & Night Club
+- Automotive
+- Aviation
+- Marine
+- Beauty
+- Cosmetic & Personal Care
+- Commercial & Industrial
+- Education
+- Financial Services
+- Restaurant
+- Hotel & Lodging
+- Home & Garden
+- Professional Services
+- Advertising & Marketing Agency
+- Lawyer & Law Firm
+- Media & News Company
+- Medical & Health
+- Non-Governmental & Nonprofit Organization
+- Real Estate
+- Science & Technology
+- Shopping & Retail
+- Fashion Company
+- Sports
+- Fitness & Recreation
+- Travel & Transportation
+- Other
+- Media Personality
+- Social Media Influencer
+- Musician
+- Journalist
+- Entrepreneur
+- Mobile Application
+- Community
+- 3D Artist (or) 3D Designer
+- AIDS Resource Center
+- ATV Dealer
+- ATV Recreation Park
+- ATV Rental Shop
+- Abortion Services
+- Academic
+- Academic Camp
+- Accountant
+- Actor
+- Actress
+- Acupuncturist
+- Addiction Resources Center
+- Addiction Service
+- Addiction Treatment Center
+- Adoption Service
+- Adult Entertainment Club
+- Advertising Agency
+- Aerospace Company
+- Afghani Restaurant
+- African Restaurant
+- Agricultural Service
+- Aircraft Dealership
+- Airline
+- Airline Company
+- Airline Industry Services
+- Airport
+- Airport Shuttle Service
+- Alcohol Addiction Treatment Center
+- Allergist
+- Alternative & Holistic Health Service
+- Alternative Accommodations Provider
+- American Restaurant
+- Amphitheater
+- Amusement & Theme Park
+- Anesthesiologists
+- Animator
+- Antique Store
+- Apparel Company
+- Appliance Manufacturer
+- Appliance Repair Service
+- Appliance Store
+- Aquarium
+- Arabian Restaurant
+- Arcade
+- Archaeological Services
+- Archery Range
+- Archery Shop
+- Architectural Designer
+- Architectural Tour Agency
+- Architecture Firm
+- Arena/Stadium
+- Aromatherapy Service
+- Art Gallery
+- Art Museum
+- Art Restoration Service
+- Art School
+- Art Tour Agency
+- Artist
+- Arts & Crafts Store
+- Asian Fusion Restaurant
+- Asian Restaurant
+- Astrologist
+- Astronomer
+- Astrophysicist
+- Auction House
+- Audio Visual Equipment Store
+- Audiologist
+- Australian Restaurant
+- Austrian Restaurant
+- Author
+- Auto Detailing Service
+- Auto Insurance
+- Automation Control Company
+- Automotive Body Shop
+- Automotive Customization Shop
+- Automotive Dealership
+- Automotive Glass Service
+- Automotive Leasing Service
+- Automotive Manufacturer
+- Automotive Parts Store
+- Automotive Repair Shop
+- Automotive Restoration Service
+- Automotive Services
+- Automotive Shipping Service
+- Automotive Storage Facility
+- Automotive Store
+- Automotive Wheel Polishing Service
+- Automotive Window Tinting Service
+- Automotive Wrap Shop
+- Aviation/Flight School
+- Awning Supplier
+- Baby & Children’s Clothing Store
+- Babysitter Service
+- Badminton Center
+- Bagel Shop
+- Bags & Luggage Store
+- Bail Bondsmen
+- Bakery
+- Ballroom Dancing Hall
+- Band
+- Bank
+- Bank Equipment & Service
+- Bankruptcy Lawyer
+- Bar
+- Bar & Grill
+- Barbecue Restaurant
+- Barber Shop
+- Bartending School
+- Bartending Service
+- Baseball Stadium
+- Basketball Stadium
+- Basque Restaurant
+- Batting Cage
+- Beauty Salon
+- Beauty Services
+- Beauty Store
+- Beauty Supply Store
+- Beer Bar
+- Beer Garden
+- Belgian Restaurant
+- Bespoke Clothing Store
+- Bicycle Rental Shop
+- Bicycle Repair Service
+- Bicycle Shop
+- Big Box Store
+- Bingo Hall
+- Biographer
+- Bioinformatician
+- Biologist
+- Biotechnology Company
+- Blacksmith
+- Blinds & Curtains Store
+- Blockchain
+- Blogger
+- Blood Bank
+- Boat Dealership
+- Boat Rental
+- Boat Service
+- Boat Tour Agency
+- Boat/Ferry Company
+- Book Publisher
+- Book Store
+- Botanical Garden
+- Bottled Water Supplier
+- Boutique Store
+- Bowling Alley
+- Boxing Studio
+- Breakfast & Brunch Restaurant
+- Brewery
+- Bridal Shop
+- British Restaurant
+- Brokerage Firm
+- Bubble Tea Shop
+- Buffet Restaurant
+- Building Material Manufacturer
+- Building Material Store
+- Building Material Supplier
+- Building Materials Manufacturer
+- Burger Restaurant
+- Burmese Restaurant
+- Bus Line
+- Bus Tour Agency
+- Business Administration Service
+- Business Consultant
+- Business Services
+- Business Supply Service
+- Butcher Shop
+- Cabinet & Countertop Store
+- Cafe
+- Cajun & Creole Restaurant
+- Calligrapher
+- Cambodian Restaurant
+- Camera Store
+- Canadian Restaurant
+- Candy Store
+- Canoe & Kayak Rental Shop
+- Car Dealership
+- Car Racing Track
+- Car Rental
+- Car Stereo Store
+- Car Wash
+- Cardiologists
+- Career Counselor
+- Cargo & Freight Company
+- Caribbean Restaurant
+- Carpenter
+- Carpet & Flooring Store
+- Carpet Cleaner
+- Cartoonist
+- Cash Advance Service
+- Casino
+- Casino & Gaming
+- Catalan Restaurant
+- Catering Service
+- Ceramist
+- Certified Public Accountant (CPA)
+- Champagne Bar
+- Charter Bus Service
+- Check Cashing Service
+- Cheese Shop
+- Chef
+- Chemical Company
+- Chicken Joint
+- Child Care Services
+- Children Products & Toy Store
+- Chimney Sweeper
+- Chinese Restaurant
+- Chiropractor
+- Chocolate Shop
+- Circus
+- Civil engineer
+- Cleaning Service
+- Cloud Services & Solutions
+- Cocktail Bar
+- Coffee Shop
+- Collectibles Store
+- Collection Agency
+- College & University
+- Columnist
+- Comedian
+- Comedy Club
+- Comedy writer
+- Comfort Food Restaurant
+- Comic
+- Comic Book Artist
+- Comic Book Store
+- Commercial & Industrial Equipment Supplier
+- Commercial & Industrial Manufacturing
+- Commercial Bank
+- Commercial Real Estate Agency
+- Commercial Truck Dealer
+- Community Garden
+- Community Manager
+- Computer Animation Studio
+- Computer Company
+- Computer Repair Service
+- Computer Store
+- Computer Training School
+- Computer scientist
+- Concept Artist
+- Concrete Contractor
+- Confectionary Manufacturer
+- Construction Company
+- Consulting Agency
+- Content Creator
+- Content Publisher
+- Continental Restaurant
+- Contract Lawyer
+- Convenience Store
+- Convention Center
+- Cooking School
+- Copywriter
+- Corporate Lawyer
+- Correspondent
+- Cosmetic Dentist
+- Cosmetics Store
+- Cosmetology School
+- Costume Shop
+- Court Reporters
+- Credit Counseling Service
+- Credit Union
+- Creperie
+- Cricket Ground
+- Criminal Lawyer
+- Crisis Prevention Center
+- Critic
+- Cruise Line
+- Culinary School
+- Cultural Center
+- Cultural Gifts Store
+- Cupcake Shop
+- Curator
+- Currency Exchange
+- Cycling Studio
+- Czech Restaurant
+- DJ
+- DJ Services
+- DUI Lawyer
+- DVD & Video Store
+- Dairy Farm
+- Damage Restoration Service
+- Dance School
+- Dance Studio
+- Dancer
+- Data scientist
+- Dating Service
+- Day Care
+- Day Spa
+- Deals and Discounts
+- Debt Relief Services
+- Deck & Patio Builder
+- Defense Company
+- Deli
+- Demolition & Excavation Company
+- Dentist
+- Department Store
+- Dermatologist
+- Desktop Application
+- Dessert Shop
+- Destination Marketing Organization (DMO)
+- Diagnostic Center
+- Dialysis Clinic
+- Digital Creator
+- Digital Marketing Agency
+- Diner
+- Direct Sales
+- Director
+- Disability Services
+- Disc Golf Center
+- Discount Store
+- Distillery
+- Dive Bar
+- Divorce & Family Lawyer
+- Doctor
+- Dog Park
+- Dog Racing Track
+- Donut Shop
+- Dramatist
+- Drive In Restaurant
+- Drive-in Movie Theater
+- Driving Range
+- Driving School
+- Drug Addiction Treatment Center
+- Dry Cleaner
+- Duty-Free Shop
+- E-Cigarette Store
+- Eastern European Restaurant
+- Eco Tour Agency
+- Editor
+- Editorial Service
+- Education Company
+- Educational Research Center
+- Educational Supply Store
+- Egyptian Restaurant
+- Electrician
+- Electronics Company
+- Electronics Store
+- Electronics engineer
+- Elementary School
+- Elevator Service
+- Emergency Rescue Service
+- Emergency Roadside Service
+- Emergency Room
+- Employment Agency
+- Endocrinologists
+- Endodontist
+- Energy & Renewables Company
+- Engineer
+- Entertainment Lawyer
+- Environment Services
+- Environmental
+- Environmental Agency
+- Environmental Conservation Organization
+- Environmental Consultant
+- Escape Room Center
+- Escrow Services
+- Essayist
+- Estate Planning Lawyer
+- Ethnic Grocery Store
+- European Restaurant
+- Event Planner
+- Exotic Car Rental
+- Exterior Designer
+- Fabric Store
+- Family Doctor
+- Family Medicine Practice
+- Family Planning Services
+- Family Style Restaurant
+- Family Therapist
+- Farm
+- Farm Equipment Provider
+- Farmers Market
+- Fashion Designer
+- Fashion Model
+- Fast Food Restaurant
+- Fence & Gate Contractor
+- Fencing Club
+- Fertility Doctor
+- Fertilizer Supplier
+- Filipino Restaurant
+- Film Director
+- Filmmaker
+- Financial Aid Service
+- Financial Broker
+- Financial Consultant
+- Financial Planner
+- Financial Tech Company
+- Fire Protection Service
+- Fireplace Store
+- Fireworks Retailer
+- First Aid Class
+- Fish & Chips Restaurant
+- Fish Farm
+- Fish Market
+- Fishing Store
+- Fitness Boot Camp
+- Fitness Model
+- Flea Market
+- Florist
+- Flyboarding Center
+- Fondue Restaurant
+- Food & Beverage Company
+- Food Consultant
+- Food Manufacture
+- Food Services
+- Food Stand
+- Food Tour Agency
+- Food Truck
+- Food Wholesaler
+- Foodservice Distributor
+- Football Stadium
+- Footwear Store
+- Forestry & Logging
+- Forestry Service
+- Franchise Broker
+- Franchising Service
+- French Restaurant
+- Frozen Yogurt Shop
+- Fruit & Vegetable Store
+- Funeral & Cemeteries Services
+- Furniture Company
+- Furniture Designer
+- Furniture Manufacturer
+- Furniture Repair Service
+- Furniture Store
+- Game Designer
+- Game Developer
+- Gamer
+- Garage Door Services
+- Garden Center
+- Gardener
+- Gas & Oil Company
+- Gas Station
+- Gastroenterologist
+- Gastropub
+- Gay Bar
+- Gelato Shop
+- Genealogist
+- General Contractor
+- General Dentist
+- Geneticist
+- Geologic Service
+- German Restaurant
+- Gerontologists
+- Gift Shop
+- Glass & Mirror Shop
+- Glass Blower
+- Glass Manufacturer
+- Glass Service
+- Gluten-Free Restaurant
+- Go-Kart Track
+- Golf Cart Dealership
+- Golf Course
+- Golf Instructor
+- Grammar School
+- Graphic Designer
+- Graphics Design Agency
+- Greek Restaurant
+- Grocery Store
+- Gun Range
+- Gun Store
+- Gutter Cleaning Service
+- Gym/Physical Fitness Center
+- Gymnastics Center
+- Hair Extensions Service
+- Hair Removal Services
+- Hair Replacement Service
+- Hair Salon
+- Halal Restaurant
+- Halfway House
+- Hang Gliding Center
+- Hardware Store
+- Hat Store
+- Hawaiian Restaurant
+- Health Food Restaurant
+- Health Food Store
+- Health Spa
+- Healthcare Administrator
+- Healthcare Center
+- Heating
+- Ventilating & Air Conditioning Service
+- Hedge Fund
+- Heliport
+- High School
+- Himalayan Restaurant
+- Historical Tour Agency
+- History Museum
+- Hobby Store
+- Hockey Arena
+- Hockey Center
+- Home & Garden Services
+- Home & Garden Store
+- Home & Rental Insurance
+- Home Appliance Manufacturer
+- Home Goods Store
+- Home Health Care Service
+- Home Improvement Company
+- Home Inspector
+- Home Mover
+- Home Rental Company
+- Home Security Company
+- Home Services
+- Home Staging Service
+- Home Theater Store
+- Home Window Service
+- Homebrew Supply Store
+- Hookah Lounge
+- Horse Racing Track
+- Horse-Drawn Carriage Service
+- Horseback Riding School
+- Hospice
+- Hospital
+- Hospitality Company
+- Hospitality Services
+- Hot Air Balloon Tour Agency
+- Hot Dog Joint
+- Hotel Bar
+- Hotel Services Company
+- House Painter
+- Housing Assistance Service
+- Hungarian Restaurant
+- Iberian Restaurant
+- Ice Cream Shop
+- Ice Skating Rink
+- Illustrator
+- Image Consultant
+- Immigration Lawyer
+- Indian Restaurant
+- Indo Chinese Restaurant
+- Indonesian Restaurant
+- Industrial Designer
+- Industrial engineer
+- Information Technology Company
+- Installation artists
+- Insurance Company
+- Intellectual
+- Intellectual Property Lawyer
+- Interior Designer
+- International Relations
+- Internet & Cyber Cafe
+- Internet Company
+- Internet Lawyer
+- Internist (Internal Medicine)
+- Inventory Management Service
+- Investment Bank
+- Investment Company
+- Irish Pub
+- Irish Restaurant
+- Italian Restaurant
+- Janitorial Service
+- Japanese Restaurant
+- Jazz & Blues Club
+- Jet Ski Rental
+- Jewelry & Watches Store
+- Jewelry Wholesaler
+- Junior High School
+- Juvenile Lawyer
+- Karaoke Bar
+- Kitchen & Bath Contractor
+- Kiteboarding Center
+- Korean Restaurant
+- Kosher Restaurant
+- Labor & Employment Lawyer
+- Land Surveyor
+- Landlord & Tenant Lawyer
+- Landscape Architect
+- Landscape Company
+- Landscape Designer
+- Language School
+- Laser Hair Removal Service
+- Laser Tag Center
+- Lasik/Laser Eye Surgeon
+- Latin American Restaurant
+- Laundromat
+- Lecturer
+- Legal Services
+- Life Coach
+- Life Insurance
+- Lighting Store
+- Limo Service
+- Lingerie & Underwear Store
+- Literary Editor
+- Live & Raw Food Restaurant
+- Live Music Venue
+- Loan Service
+- Locksmith
+- Logging Contractor
+- Lottery Retailer
+- Lounge
+- Luggage Service
+- Lumber Yard
+- Machine Shop
+- Magician
+- Maid & Butler Service
+- Makeup Artist
+- Malaysian Restaurant
+- Malpractice Lawyer
+- Management Service
+- Marine Service Station
+- Marine Supply Store
+- Market Research Service
+- Marketing Agency
+- Marriage Therapist
+- Martial Arts School
+- Masonry Contractor
+- Massage School
+- Massage Service
+- Massage Therapist
+- Maternity & Nursing Clothing Store
+- Maternity Clinic
+- Mathematician
+- Mattress Manufacturer
+- Mattress Store
+- Meat Wholesaler
+- Media & News
+- Media Manufacturing Company
+- Medical Cannabis Dispensary
+- Medical Center
+- Medical Company
+- Medical Equipment Manufacturer
+- Medical Equipment Supplier
+- Medical Lab
+- Medical Lawyer
+- Medical Research Center
+- Medical School
+- Medical Service
+- Medical Spa
+- Medical Supply Store
+- Medical Technology Company
+- Meditation Center
+- Mediterranean Restaurant
+- Meetup Service
+- Men’s Clothing Store
+- Mental Health Service
+- Merchandising Service
+- Metal Manufacturer
+- Metal Plating Service
+- Middle Eastern Restaurant
+- Middle School
+- Military Lawyer
+- Miniature Golf Course
+- Mining Company
+- Mobile Home Dealer
+- Mobile Phone Shop
+- Modeling Agency
+- Modern Art Museum
+- Modern European Restaurant
+- Molecular Gastronomy Restaurant
+- Mongolian Restaurant
+- Moroccan Restaurant
+- Mortgage Brokers
+- Motion Designer
+- Motorcycle Dealership
+- Motorcycle Manufacturer
+- Motorcycle Repair Shop
+- Motorsports Store
+- Mountain Biking Shop
+- Movie Producer
+- Movie Studio
+- Movie Theater
+- Moving & Storage Service
+- Moving Supply Store
+- Museum
+- Music Lessons & Instruction School
+- Music Producer
+- Music Store
+- Musical Artist
+- Musical Instrument Company
+- Musical Instrument Store
+- Nail Salon
+- Nanny Service
+- National Park
+- Naturopath
+- Nepalese Restaurant
+- Nephrologists
+- Neurologist
+- New American Restaurant
+- Newsstand
+- Night Market
+- Nonprofits & Activism
+- Novelist
+- Nurse
+- Nurseries & Gardening Store
+- Nursing Agency
+- Nursing Home
+- Nursing School
+- Nutritionist
+- Observatory
+- Obstetrician-Gynecologist (OBGYN)
+- Occupational Safety and Health Service
+- Occupational Therapist
+- Off-road Race Track
+- Off-track Betting Shop
+- Office Equipment Store
+- Oil Lube & Filter Service
+- Oncologist
+- Onsen
+- Ophthalmologist
+- Optician
+- Optometrist (Eye Doctor)
+- Oral Surgeon
+- Orchestra
+- Organic Grocery Store
+- Orthodontist
+- Orthopedists
+- Orthotics & Prosthetics Service
+- Osteopathic Physicians
+- Other Community Group
+- Otolaryngologist
+- Outdoor & Sporting Goods Company
+- Outdoor Equipment Store
+- Outlet Store
+- Paddleboarding Center
+- Paintball Center
+- Painter
+- Pakistani Restaurant
+- Park
+- Parking Garage/Lot
+- Party Supply & Rental Shop
+- Paving & Asphalt Service
+- Pawn Shop
+- Pediatric Dentist
+- Pediatrician
+- Performance Arts Theater
+- Performing Arts School
+- Periodontist
+- Persian/Iranian Restaurant
+- Personal Fitness Trainer
+- Personal Injury Lawyer
+- Pest Control Service
+- Pet Cafe
+- Pet Care & Services
+- Pet Store
+- Pets & Animals
+- Petting Zoo
+- Pharmaceutical Company
+- Pharmacy
+- Photographer
+- Photographic Services
+- Physical Therapist
+- Physicist
+- Pilates Studio
+- Pizza Place
+- Planetarium
+- Plastic Manufacturer
+- Plastic Surgeon
+- Playwright
+- Plumber
+- Podcast
+- Podcaster
+- Podiatrist
+- Poet
+- Polish Restaurant
+- Polynesian Restaurant
+- Pool & Billiard Hall
+- Pop-up Shop
+- Portable Building Service
+- Portable Toilet Rentals
+- Portuguese Restaurant
+- Powder Coating Service
+- Pregnancy Care Center
+- Preschool
+- Primary School
+- Private Investigator
+- Private Plane Charter
+- Private School
+- Process Agents
+- Proctologist
+- Produce Wholesaler
+- Producer
+- Product Designer
+- Product Manager
+- Professional Athlete
+- Professional Sports Association
+- Professional Sports League
+- Professional Sports Team
+- Racing Track
+- Racquetball Court
+- Radiologists
+- Rafting & Kayaking Center
+- Railroad Company
+- Real Estate Agent
+- Real Estate Appraiser
+- Real Estate Company
+- Real Estate Developer
+- Real Estate Investment Firm
+- Real Estate Lawyer
+- Real Estate Service
+- Real Estate Title & Development
+- Recording Studio
+- Recreation Center
+- Recreation and Fitness Venue
+- Recreational Vehicle Dealer
+- Recruiting Agency
+- Recycling Facility
+- Reflexologist
+- Refrigeration Sales & Service
+- Rehabilitation Hospital
+- Religious Book Store
+- Religious School
+- Rent to Own Store
+- Reporter
+- Reproductive Services
+- Researcher
+- Restaurant Supply Store
+- Restaurant Wholesaler
+- Retail Bank
+- Reviewer
+- Rheumatologists
+- Robotics Company
+- Rock Climbing Gym
+- Rodeo
+- Roller Skating Rink
+- Roofer
+- Rose Garden
+- Rugby Stadium
+- Russian Restaurant
+- STD Testing Center
+- Safety & First Aid Service
+- Sailing Instructor
+- Sake Bar
+- Salad Bar
+- Sandblasting Service
+- Sandwich Shop
+- Scandinavian Restaurant
+- Scholar
+- School
+- School Transportation Service
+- Science Museum
+- Scientific Illustrator
+- Scientist
+- Scooter Rental
+- Scottish Restaurant
+- Screen Printing & Embroidery
+- Screenwriter
+- Scriptwriter
+- Scuba Diving Center
+- Scuba Instructor
+- Sculptor
+- Sculpture Garden
+- Seafood Restaurant
+- Seaplane Base
+- Seasonal Store
+- Secondary School
+- Secretarial Service
+- Security Guard Service
+- Self-Storage Facility
+- Septic Tank Service
+- Sewer Service
+- Sex Therapist
+- Shaved Ice Shop
+- Shoe Repair Shop
+- Shooting & Hunting Range
+- Shredding Service
+- Sightseeing Tour Agency
+- Signs & Banner Service
+- Singaporean Restaurant
+- Skateboard Park
+- Ski & Snowboard School
+- Ski & Snowboard Shop
+- Ski Resort
+- Skin Care Service
+- Skydiving Center
+- Slovakian Restaurant
+- Smog Emissions Check Station
+- Smoothie & Juice Bar
+- Soccer Stadium
+- Social worker
+- Software Application
+- Software Company
+- Software developer/Programmer/Software engineer
+- Solar Energy Company
+- Solar Energy Service
+- Soul Food Restaurant
+- Soup Restaurant
+- Southern Restaurant
+- Southwestern Restaurant
+- Souvenir Shop
+- Spanish Restaurant
+- Speakeasy
+- Specialty Grocery Store
+- Specialty School
+- Speech Pathologist
+- Speech Therapist
+- Spiritual
+- Spiritual Leader
+- Sport Psychologist
+- Sporting Goods Store
+- Sports & Fitness Instruction
+- Sports & Fitness Studio
+- Sports Association
+- Sports Bar
+- Sports Business
+- Sports Event Operator
+- Sports League
+- Sports Team
+- Sportswear Store
+- Sri Lankan Restaurant
+- Statistician
+- Steakhouse
+- Storage Facility
+- Structural Engineer
+- Stylist
+- Sugaring Service
+- Sunglasses & Eyewear Store
+- Supermarket
+- Surf Shop
+- Surgeon
+- Surgical Center
+- Swimming Instructor
+- Swimming Pool & Hot Tub Service
+- Swimming Pool Cleaner
+- Swimwear Store
+- Swiss Restaurant
+- Symphony
+- Tai Chi Studio
+- Tailor
+- Taiwanese Restaurant
+- Talent Agency
+- Tanning Salon
+- Tapas Bar & Restaurant
+- Tattoo & Piercing Shop
+- Tax Lawyer
+- Tax Preparation Service
+- Taxi Service
+- Tea Room
+- Technology Company
+- Technology Solutions Company
+- Technology Supplier
+- Technology-Security Company
+- Teeth Whitening Service
+- Telecommunication Company
+- Telemarketing Agency
+- Television Studio
+- Tennis Stadium
+- Test Preparation Center
+- Textile Company
+- Thai Restaurant
+- Theatres
+- Theme Restaurant
+- Therapist
+- Thought leader
+- Threading Service
+- Thrift or Consignment Store
+- Tiki Bar
+- Technology Supplier
+- Technology-Security Company
+- Teeth Whitening Service
+- Telecommunication Company
+- Telemarketing Agency
+- Television Studio
+- Tennis Stadium
+- Test Preparation Center
+- Textile Company
+- Thai Restaurant
+- Theatres
+- Theme Restaurant
+- Therapist
+- Thought Leader
+- Threading Service
+- Thrift or Consignment Store
+- Tiki Bar
+- Tiling Service
+- Tire Dealer & Repair Shop
+- Tobacco Company
+- Tobacco Store
+- Tour & Travel Agency
+- Tour Guide
+- Towing Service
+- Track Stadium
+- Trade School
+- Traffic School
+- Trailer Dealership
+- Trailer Rental
+- Translator
+- Transportation Hub
+- Travel & Transportation Services
+- Travel Company
+- Tree Cutting Service
+- Weight Loss Center
+- Well Water Drilling Service
+- Wheel & Rim Repair Shop
+- Whisky Bar
+- Wholesale & Supply Store
+- Wholesale Grocer
+- Wig Store
+- Wildlife Sanctuary
+- Window Installation Service
+- Wine Bar
+- Wine
+- Beer & Spirits Store
+- Winery/Vineyard
+- Women’s Clothing Store
+- Women’s Health Clinic
+- Wordsmith
+- Writer
+- Trophies & Engraving Shop
+- Truck Rental
+- Truck Repair Shop
+- Tutoring Service
+- Typographer
+- UI Designer
+- UX Designer
+- Ukrainian Restaurant
+- Uniform Supplier
+- Upholstery Service
+- Urban Farm
+- Urologists
+- Uzbek Restaurant
+- Vegetarian & Vegan Restaurant
+- Vending Machine Sales & Service
+- Venture Capital
+- Veterinarian
+- Veterinarian Hospital
+- Video Game Company
+- Video Game Store
+- Videographer
+- Vietnamese Restaurant
+- Vintage Store
+- Vinyl Siding Company
+- Visual Effects Artist
+- Vitamin & Supplements Store
+- Vitamins/Supplements Manufacturer
+- Vlogger
+- Waste Management Company
+- Water Heater Installation & Repair Service
+- Water Park
+- Water Treatment Service
+- Waxing Service
+- Web Design Agency
+- Wheel & Rim Repair Shop
+- Whisky Bar
+- Wholesale & Supply Store
+- Wholesale Grocer
+- Wig Store
+- Wildlife Sanctuary
+- Window Installation Service
+- Wine Bar
+- Wine
+- Beer & Spirits Store
+- Winery/Vineyard
+- Women’s Clothing Store
+- Women’s Health Clinic
+- Wordsmith
+- Writer
+- Yoga Studio
+- Zoo
+- Zoological Garden

@@ -1,0 +1,18 @@
+# Thinking engine: what to read, and when
+
+Read ONLY the file the current command needs.
+
+| Command | Read |
+|---|---|
+| /brand | my-brand/brand.md (if it exists, for /brand update) |
+| /ideas | references/idea-engine.md, my-brand/brand.md, then tools/outliers.py |
+| /script | references/script-frameworks.md, references/hook-frameworks.md (section 1), references/hook-scorecard.md, my-brand/brand.md |
+| /repurpose | references/post-frameworks.md, references/hook-scorecard.md, my-brand/brand.md |
+| /clip | my-brand/brand.md, tools/clip_tools.py |
+| /clean | tools/clean_video.py |
+| /optimize-x-profile | my-brand/profile-rules.md, references/profile-scorecard.md, references/profile-examples.md, references/x-categories.md |
+| any proof or number | my-brand/brand.md proof bank, references/evidence-index.md |
+
+Files in this folder: idea-engine.md, script-frameworks.md, hook-frameworks.md, hook-scorecard.md, post-frameworks.md, profile-scorecard.md, profile-examples.md, x-categories.md, evidence-index.md.
+
+House rules for all writing: plain words, short lines, specific over vague, no invented facts, one idea and one call to action per piece.

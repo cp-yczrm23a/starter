@@ -1,0 +1,7 @@
+.claude/skills/edit-video/scripts/selfie_segmenter.tflite
+tools/selfie_segmenter.tflite
+output/
+work/
+node_modules/
+*.pyc
+__pycache__/
