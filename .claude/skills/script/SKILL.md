@@ -21,13 +21,32 @@ Before delivering, check the script against the memory checklist in references/s
 ## Pick two frameworks (different shapes)
 Script A = best match. Script B = best match from a different shape (default But Then, unless A is already a story). Short uses only: But Then, Problem-Mechanism-Cause-Reframe, Hook-Proof-Steps-Payoff, List with Escalation. Mid = the short beats plus 1 to 2 extra beats and ONE re-hook in the middle.
 
+## How to write a script (the most important part)
+Read references/writing-craft.md and references/humanizer.md first. Run the five passes in writing-craft.md (skeptic, expert, scroller, editor, humanizer) on every script before showing it. Then:
+- TEACH the topic. If the topic is "storytelling", the video teaches storytelling. A style note like "so simple a 5-year-old understands" means plain words and clear steps. It is NEVER the subject, and never put a child in the script unless they asked.
+- Every teaching point = a plain claim + a real example the viewer can picture + one line on why it works. Never write a point without its example. Never say "here's what I'm about to show you" unless the next lines show it.
+- Write it as ONE flowing piece, the way someone writes a page of a book: full paragraphs of spoken words, no tables, no boxes, no time columns, no "Say:" labels, no bullet lists inside the script. Short paragraphs, plain words, the way they talk.
+- The ending earns the call to action. Name what they get when they follow.
+
+## Before you show anything: write it twice
+Draft each script, then act as a tough editor and check it silently against this list. Rewrite until every line passes:
+1. Does it TEACH the exact topic they typed (not a story about something else)?
+2. Does every point have a plain claim AND a concrete example a beginner can picture?
+3. Is every promise ("I'll show you...") delivered in the next lines?
+4. Could a beginner follow each sentence without help? Is any point vague, shallow or just a slogan?
+5. Does the hook, the middle and the ending each earn the next line? No filler, no repeats.
+6. Is it in their voice (brand.md samples)?
+Only show a script that passes all 6. The user should never have to point out these problems.
+
 ## Show both scripts
-Each starts with a plain-English label, never a code (e.g. "A: The countdown, 4 ways, best one last" / "B: My story, what happened when I tried it"). Each has:
-- **The hook:** Say / On screen / First frame (scored 13+ of 16 silently with references/hook-scorecard.md; rewrite until it passes)
-- **The script** as a table: Time | What I say | What's on screen
-- **Length:** "About 58 seconds, 150 words"
-- **Sources:** the links used
+Label each in plain English ("A: Teach it in 3 steps" / "B: My story, then the lesson"), never a code. Then:
+1. The hook line in bold (scored 13+ of 16 silently).
+2. The full script as paragraphs of spoken words.
+3. ONE short italic line after it: what is on screen (face to camera, any screen recordings or text pop-ups worth adding). No more than 2 lines.
+4. "About 2 minutes 10 seconds, 330 words." and the Sources line (only if you used facts).
 Then ask: "Which one? Reply A or B. Or say mix and tell me what to take from each."
+
+When they give feedback ("point 2 isn't clear"), fix THAT point with a concrete before-and-after example, keep the rest, and show the whole script again as paragraphs.
 
 ## After they pick
 Ask: "Keep this opening line, or see 3 other hooks?" 1 Keep it (default) 2 Show 3 hooks.
@@ -35,8 +54,8 @@ If 2: show 3 hooks from DIFFERENT patterns, all 13+, one line each on why it wor
 
 ## Deliver, in one message
 - The final script, saved to my-brand/scripts/<date>-<short-name>.md (include the title and the spoken lines)
-- A "read-out" version: only the spoken lines, one line each, for a teleprompter
+- A "read-out" version: only the spoken lines, one short line each, for a teleprompter
 - Filming list: screenshots or screen recordings to grab, plus B-roll ideas (max 5 bullets)
 Next: "Film it, put the video in your Drive folder, paste the link and type /clean. I'll check it against this script and keep your best take of every line. Then /edit-video if you want it styled."
 
-Never: write one script only, write a long script for a Short, ask more than 3 questions, open with "In this video", invent stats, or show the scoring.
+Never: use tables or boxes, make the subject a child or a metaphor the user didn't ask for, promise something and not show it, write one script only, write a long script for a Short, ask more than 3 questions, open with "In this video", invent stats, or show the scoring.

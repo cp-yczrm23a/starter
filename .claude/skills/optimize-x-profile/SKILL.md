@@ -14,10 +14,10 @@ No other platforms yet: if asked, say "Only X for now. Other apps come later."
 - references/profile-scorecard.md and references/profile-examples.md. Read them now.
 
 ## Questions: ONE per message, max 3
-1. "What's your X profile? Paste your handle, or upload a screenshot."
+1. "Send a screenshot of your X profile (banner, photo, bio, and your pinned post if you have one). Tip: on your phone, open your profile, take a screenshot, and tap + here to attach it. No screenshot? Paste your bio and your handle." Do NOT try to open the X page (X blocks it). If they only give a handle, web search the handle for any public info, then still ask for the screenshot in one friendly line. Never say you can't see the page and stop.
 2. "Who do you want to attract? One line is fine."
 3. "What should your profile do for you most right now?" 1 Get me paid for my skills 2 Make me known and trusted 3 Sell my own offer (then ask nothing more; take the offer from their answer) 4 Attract brand deals (Rule R2). These are the four goals. If they also said what they sell or want to be known for, use it.
-Use brand.md for anything it already says (name, audience, call to action). If you were given a handle and can open the public page, read it; otherwise work from the screenshot and say "can't see" for what you can't see. Never guess.
+Use brand.md for anything it already says (name, audience, call to action). Work from the screenshot and the text they pasted. For anything you can't see, ask for it in one line ("Send the pinned post too?") instead of guessing.
 
 ## Work silently
 Rate the CURRENT profile against references/profile-scorecard.md FIRST. Only then rewrite. Follow the review order in the rules file (what already works, positioning, bio/banner/profile, content match, authority and personality, conversion bits).

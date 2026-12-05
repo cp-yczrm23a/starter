@@ -46,5 +46,26 @@ def main():
             return 1
     return 0
 
+def network_line():
+    """Return one plain sentence if YouTube or Google Drive can't be reached, else ''."""
+    import urllib.request
+    bad = []
+    for name, url in (("YouTube", "https://www.youtube.com"), ("Google Drive", "https://drive.google.com")):
+        try:
+            urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=8)
+        except Exception as e:
+            if getattr(e, "code", 0) < 500 and getattr(e, "code", 0) >= 400:
+                continue  # site answered, so the network is open
+            bad.append(name)
+    if bad:
+        return ("NETWORK: This chat can't reach " + " and ".join(bad) + " yet. One-time fix: in the Claude app tap the Code tab, "
+                "tap your environment name, set Network access to Full, tap Save, then send your message again.")
+    return ""
+
 if __name__ == "__main__":
-    sys.exit(main())
+    rc = main()
+    if rc == 0:
+        line = network_line()
+        if line:
+            print(line)
+    sys.exit(rc)

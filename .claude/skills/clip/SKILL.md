@@ -11,7 +11,7 @@ Follow CLAUDE.md. Read my-brand/brand.md first (colours for the hook text, platf
 `python3 tools/setup_check.py 2>/dev/null` (if it prints a line, tell the user that one sentence).
 
 ## Questions: ONE per message
-1. "Which video?" 1 The one I just edited (default) 2 Paste a Google Drive link  (If they just ran /edit-video or /clean, use that video without asking.) Fetch links with `python3 tools/get_video.py "<link>" work/ 2>/dev/null`.
+1. If they just ran /edit-video or /clean in THIS chat, use that video, no question. Otherwise ask: "Send the video. Tap the + button and attach it from your phone (best), or paste a Google Drive link." Never offer "the one I just edited" when none was edited. If they attach a file, use it. If they paste a Drive link, try `python3 tools/get_video.py "<link>" work/ 2>/dev/null`; if it fails, do NOT explain networks or tools, just say: "Drive blocked me from downloading that. Easiest fix: tap + and attach the video here." (Add the network sentence from CLAUDE.md once if they say attaching is too big.)
 2. "What size?" 1 9:16 tall for TikTok, Reels and Shorts (default) 2 4:3 box for feeds 3 Both
 3. Captions. FIRST look at 3 frames from different moments (view them). If words are already burned into the picture in time with the speech (for example the video came from /edit-video), it has captions: say nothing, keep them, never add a second set. Otherwise ask: "Captions on your clips?" 1 Yes (default) 2 No. If Yes, do the caption check below BEFORE any render.
 
