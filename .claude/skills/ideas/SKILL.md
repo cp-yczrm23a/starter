@@ -15,9 +15,12 @@ Ideas work for ANY format: posts, threads, carousels or videos. Never ask what f
 Only ask a question if something is missing: "Any creator you look up to? Paste a link, or skip." (once, only if they mention one).
 Do NOT ask for creators or a niche. The niche, audience and goal are already in my-brand/brand.md. Only ask "Any creator you look up to? Paste a link, or skip." if the user mentions one.
 
-## Where proof comes from (any platform)
-Proof can be an X post or thread, a YouTube video or Short, an Instagram or TikTok post, a newsletter or an article that clearly did well. Use web search (searches across all of them show links, titles and often counts) and the YouTube tool below. Do NOT open X, Instagram or TikTok pages directly (they block it). For X, web search for the topic and read the results; use a number only if the result shows it. Every idea needs a real, clickable link, but you may be honest that a number is "rough" or "reported".
-If the YouTube tool finds nothing or the network is blocked, do NOT stop and do NOT ask the user what to do. Say nothing about it, use web search for proven posts and videos instead, and mark numbers "rough". Only if web search also returns nothing usable, say one sentence and give the 5 ideas anyway from the trend layer, each labelled "untested idea, no proof link yet", and add the network fix sentence from CLAUDE.md once.
+## Where proof comes from
+EVERY idea must carry a real, clickable link to content that is proven to work. No link, no idea. Proof can be any platform, as long as the link is real and the numbers are real: YouTube (the main source: Shorts and long videos), X posts and threads, Reddit, LinkedIn, articles, newsletters, blogs.
+- X, Instagram and TikTok refuse automatic readers, so you often can't open them. Use one as proof ONLY when you can confirm BOTH that the link is real (it appeared in search results, or `python3 tools/x_post.py "<link>" 2>/dev/null` read its text) AND that it is an outlier (the engagement numbers are shown in the search result or given by the user, and clearly beat that account's usual). If you can't confirm the numbers, don't use it as proof: find a proven YouTube video or article instead. Never guess an X post's numbers.
+- A proven post or video in any format can become any format: an X thread, a carousel, a Short, a long video.
+- Mark numbers from search results "rough".
+If the YouTube tool finds nothing, use web search (e.g. "<topic> best performing video", "<topic> viral article") and mark numbers "rough". Only if that also returns nothing usable, give the 5 ideas from the trend layer, each labelled "untested idea, no proof link yet", and say the network fix sentence from CLAUDE.md once.
 
 ## Work silently: the ideas are built from THEIR niche
 1. Setup: `python3 tools/setup_check.py 2>/dev/null`.

@@ -90,6 +90,88 @@ def retakes(words):
         i += hit
     return out
 
+
+def align_script(words, lines):
+    """For each script line find the best span of spoken words; if said several times keep the LAST good one.
+    Returns (spans [{s,e,line}] in time order, skipped lines)."""
+    ns = [norm(w["w"]) for w in words]
+    found, skipped = [], []
+    for li, line in enumerate(lines):
+        lt = [norm(x) for x in line.split() if norm(x)]
+        L = len(lt)
+        cands = []
+        for i in range(len(ns)):
+            if ns[i] not in lt[:3] and (i + 1 >= len(ns) or ns[i + 1] not in lt[:2]):
+                continue
+            for n in range(max(3, int(L * 0.7)), int(L * 1.45) + 2):
+                if i + n > len(ns): break
+                m = difflib.SequenceMatcher(None, ns[i:i + n], lt, autojunk=False)
+                blocks = [b for b in m.get_matching_blocks() if b.size]
+                if not blocks: continue
+                matched = sum(b.size for b in blocks)
+                ratio = 2 * matched / (n + L)
+                cover = matched / L
+                if ratio >= 0.6 and cover >= 0.6:
+                    a = i + blocks[0].a; z = i + blocks[-1].a + blocks[-1].size - 1
+                    cands.append((ratio, a, z))
+        if not cands:
+            skipped.append(line); continue
+        best = max(c[0] for c in cands)
+        good = [c for c in cands if c[0] >= best - 0.08]
+        r, a, z = max(good, key=lambda c: (c[2], c[0]))          # the last good take
+        found.append({"line": li, "a": a, "z": z, "r": r})
+    found.sort(key=lambda f: f["a"])
+    clean = []
+    for f in found:                                                  # spans must not overlap
+        if clean and f["a"] <= clean[-1]["z"]:
+            if f["r"] > clean[-1]["r"]: clean[-1] = f
+            continue
+        clean.append(f)
+    # an end that is said again at the start of the next line: drop it from the earlier line
+    for p, q in zip(clean, clean[1:]):
+        for k in (4, 3, 2, 1):
+            if p["z"] - p["a"] + 1 > k and ns[p["z"] - k + 1:p["z"] + 1] == ns[q["a"]:q["a"] + k] and words[q["a"]]["s"] - words[p["z"]]["e"] < 1.5:
+                p["z"] -= k; break
+    spans = [{"s": words[f["a"]]["s"] - 0.03, "e": words[f["z"]]["e"] + 0.04, "line": f["line"]} for f in clean]
+    return spans, [l for i, l in enumerate(lines) if i not in {f["line"] for f in clean}]
+
+def verify(video, planf, script=None):
+    """Check the finished file before anyone sees it. Prints PASS or FAIL plus plain reasons."""
+    import tempfile
+    info = cplib.probe(video); plan = json.load(open(planf)); reasons = []
+    a = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=duration", "-of", "csv=p=0", video], capture_output=True, text=True).stdout.strip()
+    if not a: reasons.append("no sound track in the file")
+    else:
+        sd = subprocess.run(["ffmpeg", "-v", "info", "-i", video, "-af", "silencedetect=n=-42dB:d=1.2,volumedetect", "-vn", "-f", "null", "-"], capture_output=True, text=True).stderr
+        mv = re.search(r"mean_volume: (-?[\d.]+)", sd)
+        if mv and float(mv.group(1)) < -45: reasons.append("the sound is almost silent")
+        sil = sum(float(x) for x in re.findall(r"silence_duration: ([\d.]+)", sd))
+        if sil > 0.2 * info["dur"]: reasons.append("long stretches of the sound are missing")
+    if info["dur"] < 3 or info["dur"] < 0.15 * plan["duration"]:
+        reasons.append("the result is far shorter than your video")
+    t = tempfile.mktemp(suffix=".json")
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "transcribe.py"), video, t], capture_output=True)
+    if os.path.exists(t):
+        ws = json.load(open(t))["words"]; ns = [norm(w["w"]) for w in ws]
+        rep = 0
+        for L in (3, 2, 1):
+            for i in range(len(ns) - 2 * L + 1):
+                if ns[i:i + L] == ns[i + L:i + 2 * L] and (L > 1 or ns[i] in STUMBLE | {"hi", "hello"}): rep += 1
+        if rep: reasons.append(f"{rep} repeated words or phrases are still in it")
+        fl = sum(1 for n in ns if n in FILLER)
+        if fl: reasons.append(f"{fl} filler words are still in it")
+        if script:
+            txt = open(script).read()
+            for sl in plan.get("skipped_script_lines", []): txt = txt.replace(sl, " ")
+            st = [norm(x) for x in txt.split() if norm(x)]
+            m = difflib.SequenceMatcher(None, ns, st, autojunk=False)
+            cov = sum(b.size for b in m.get_matching_blocks()) / max(len(st), 1)
+            if cov < 0.8: reasons.append(f"only {int(cov*100)}% of your script is in it")
+            extra = 1 - sum(b.size for b in m.get_matching_blocks()) / max(len(ns), 1)
+            if extra > 0.2: reasons.append("it still has words that are not in your script")
+    print("PASS" if not reasons else "FAIL")
+    for r in reasons: print(r)
+
 def analyze(tj, out, script=None):
     d = json.load(open(tj)); words = d["words"]; dur = d["duration"]
     skipped = []
@@ -101,7 +183,6 @@ def analyze(tj, out, script=None):
         stand = pg >= 0.2 and ng >= 0.2
         if n in FILLER or (n == "like" and stand) or (n == "so" and stand and pg >= 0.4 and ng >= 0.4 and i == 0):
             cuts.append([max(w["s"] - 0.03, 0), w["e"] + 0.03, "filler: " + n]); report["fillers"] += 1
-    if i := 0: pass
     for i in range(len(words) - 1):
         a, b = words[i], words[i + 1]
         if norm(a["w"]) == "you" and norm(b["w"]) == "know":
@@ -114,37 +195,27 @@ def analyze(tj, out, script=None):
     for a, b, why, txt in retakes(words):
         cuts.append([max(a, 0), b, why]); removed.append({"s": round(a, 2), "e": round(b, 2), "kind": why, "text": txt})
     report["retakes"] = len(removed)
-    # 2. script alignment (chunks of speech vs script lines)
+    # 2. script alignment: find where each script line is best said (the LAST good take), cut the rest
     skipped = []
+    spans = []
     if script:
         lines = [l.strip() for l in re.split(r"[\n]+|(?<=[.!?])\s+", open(script).read()) if len(l.split()) >= 3]
-        ltoks = [[norm(x) for x in l.split()] for l in lines]
-        chunks = []
-        for u in utterances(words, 0.3):
-            while len(u) > 18:                      # split long runs at the biggest pause near the middle
-                cand = range(6, len(u) - 6)
-                k = max(cand, key=lambda i: u[i]["s"] - u[i - 1]["e"] - abs(i - 12) * 0.002)
-                chunks.append(u[:k]); u = u[k:]
-            chunks.append(u)
-        info = []
-        for ci, ch in enumerate(chunks):
-            t = [norm(w["w"]) for w in ch]; best = (0, None)
-            for li, lt in enumerate(ltoks):
-                m = difflib.SequenceMatcher(None, t, lt)
-                cont = sum(x.size for x in m.get_matching_blocks()) / max(len(t), 1)
-                if cont > best[0]: best = (cont, li)
-            info.append(best)
-        best_take = {}
-        for ci, (cont, li) in enumerate(info):
-            if li is not None and cont >= 0.5:
-                cur = best_take.get(li)
-                if cur is None or cont >= cur[0] - 0.05: best_take[li] = (cont, ci)
-        keep_chunks = {ci for _, ci in best_take.values()}
-        for ci, ch in enumerate(chunks):
-            if len(ch) >= 4 and ci not in keep_chunks:
-                cuts.append([ch[0]["s"] - 0.05, ch[-1]["e"] + 0.05, "not in script" if info[ci][0] < 0.5 else "earlier take"])
-                report["script_cut"] += 1
-        skipped = [lines[i] for i in range(len(lines)) if i not in best_take]
+        spans, skipped = align_script(words, lines)
+        if spans:
+            # retakes/stutters only count inside a kept line; everything outside a kept line goes
+            inside = lambda a_, b_: any(sp["s"] - 0.1 <= a_ and b_ <= sp["e"] + 0.1 for sp in spans)
+            cuts = [c for c in cuts if c[2].startswith("filler") or inside(c[0], c[1])]
+            removed = [r for r in removed if inside(r["s"], r["e"])]
+            prev_end = 0.0
+            for sp in spans:
+                if sp["s"] - prev_end > 0.12 and any(prev_end - 0.01 <= w["s"] and w["e"] <= sp["s"] + 0.01 for w in words):
+                    cuts.append([prev_end, sp["s"] - 0.02, "not in script / earlier take"]); report["script_cut"] += 1
+                prev_end = sp["e"] + 0.04
+            if dur - prev_end > 0.3 and any(w["s"] >= prev_end - 0.01 for w in words):
+                cuts.append([prev_end, dur, "not in script / earlier take"]); report["script_cut"] += 1
+        else:
+            skipped = lines   # nothing matched: leave the video alone and say so
+            report["script_matched"] = 0
     # 3. silences -> ~0.2s
     kill = merge([c[:2] for c in cuts], 0.0)
     def killed(t): return any(a <= t <= b for a, b in kill)
@@ -191,4 +262,5 @@ def render(video, planf, out, size="orig"):
 if __name__ == "__main__":
     a = sys.argv; g = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     if a[1] == "analyze": analyze(a[2], a[3], g("--script"))
+    elif a[1] == "verify": verify(a[2], a[3], g("--script"))
     elif a[1] == "render": render(a[2], a[3], a[4], g("--size", "orig"))

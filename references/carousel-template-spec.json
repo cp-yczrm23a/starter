@@ -1,0 +1,61 @@
+{
+ "theme": {
+  "preset": "editorial",
+  "mode": "light",
+  "headline_font": "serif",
+  "accent": "#D600B4",
+  "name": "Your Name",
+  "handle": "@yourhandle"
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "for [your reader]",
+   "title": "Your big promise\ngoes *here*",
+   "alt": "Cover with the big promise"
+  },
+  {
+   "type": "step",
+   "number": "1",
+   "title": "The first *point*",
+   "body": "One idea, said plainly. Add one example the reader can picture.",
+   "alt": "Point one"
+  },
+  {
+   "type": "myth",
+   "myth": "The thing most people believe",
+   "fact": "What is *actually* true.\nOne line of proof.",
+   "source": "Where it comes from",
+   "alt": "Myth and fact"
+  },
+  {
+   "type": "step",
+   "number": "2",
+   "title": "The second *point*",
+   "body": "One idea, one example, one reason it works.",
+   "alt": "Point two"
+  },
+  {
+   "type": "stat",
+   "number": "72%",
+   "body": "a number that proves your point",
+   "source": "Source, year",
+   "alt": "A number"
+  },
+  {
+   "type": "list",
+   "title": "The recap",
+   "items": [
+    "Point one",
+    "Point two",
+    "Point three"
+   ],
+   "alt": "Recap"
+  },
+  {
+   "type": "cta",
+   "title": "Save this for the day you need it.",
+   "alt": "Call to action"
+  }
+ ]
+}

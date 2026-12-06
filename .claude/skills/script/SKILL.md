@@ -28,6 +28,14 @@ Read references/writing-craft.md and references/humanizer.md first. Run the five
 - Write it as ONE flowing piece, the way someone writes a page of a book: full paragraphs of spoken words, no tables, no boxes, no time columns, no "Say:" labels, no bullet lists inside the script. Short paragraphs, plain words, the way they talk.
 - The ending earns the call to action. Name what they get when they follow.
 
+## Make it flow like a person telling it (craft, not bans)
+- Write for the ear. Picture the creator telling this to one friend: contractions, short sentences, one idea at a time, the words they really use.
+- Let every beat CAUSE the next. Link beats with what actually happens ("so I tried it", "and that's when it broke", "which meant...") so the viewer feels the story moving, instead of announcing a twist. A turn works best when the viewer can see what changed, so show the specific moment (what was said, done or seen) before you explain it.
+- Tell the topic, not the script. Stay inside the story or the teaching; never describe the video itself ("in this part", "the next video I opened with").
+- Keep the thread: when a paragraph ends, the next one should pick up from it. Every "it/this/that" points at something already said, and nothing refers to a point not yet made.
+- Give every moment one fresh, concrete detail. If a line could appear in any video, replace it with something only this story has.
+- Read it aloud in your head as the creator. Any line they would stumble on, or that sounds like writing rather than talking, gets rewritten in their voice.
+
 ## Before you show anything: write it twice
 Draft each script, then act as a tough editor and check it silently against this list. Rewrite until every line passes:
 1. Does it TEACH the exact topic they typed (not a story about something else)?
@@ -36,7 +44,8 @@ Draft each script, then act as a tough editor and check it silently against this
 4. Could a beginner follow each sentence without help? Is any point vague, shallow or just a slogan?
 5. Does the hook, the middle and the ending each earn the next line? No filler, no repeats.
 6. Is it in their voice (brand.md samples)?
-Only show a script that passes all 6. The user should never have to point out these problems.
+7. Does it sound like a person telling it, with each beat causing the next and each paragraph picking up from the one before?
+Only show a script that passes all 7. The user should never have to point out these problems.
 
 ## Show both scripts
 Label each in plain English ("A: Teach it in 3 steps" / "B: My story, then the lesson"), never a code. Then:

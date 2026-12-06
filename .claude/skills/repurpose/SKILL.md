@@ -5,7 +5,7 @@ description: Use for /repurpose, and also for any request to write a post, threa
 
 # /repurpose
 
-Follow CLAUDE.md. Read references/writing-craft.md (the rules for writing well, MUST follow), references/post-frameworks.md, references/hook-scorecard.md, references/script-frameworks.md (memory checklist) and my-brand/brand.md.
+Follow CLAUDE.md. Read references/video-standards.md ONLY if a video is involved. Read references/writing-craft.md (the rules for writing well, MUST follow), references/post-frameworks.md, references/hook-scorecard.md, references/script-frameworks.md (memory checklist) and my-brand/brand.md.
 
 First time only, say once: "Repurposing means you make something once and use it in many places. I turn one video into the written pieces you pick. You post them yourself."
 
@@ -17,17 +17,17 @@ First time only, say once: "Repurposing means you make something once and use it
    If brand.md lists their platforms, pre-select those and say so. NEVER write anything they did not tick.
 
 ## Write
-Follow references/writing-craft.md and run references/humanizer.md on every piece: the piece must TEACH the topic of the source (claim + example + why for every point), never retell it as a story about a metaphor. A thread teaches the topic point by point. A carousel comes with a slide-by-slide picture plan (words AND what is on each slide). Then follow the platform rules in references/post-frameworks.md. Use only ideas and facts that are in the source. Keep their own phrases. Never invent numbers, claims or chapters (YouTube chapters only from real timestamps; otherwise [FILL: chapters, need the edited video]). Max 3 relevant hashtags, none on X. Never mention where a framework comes from.
+Follow references/writing-craft.md and run references/humanizer.md on every piece: the piece must TEACH the topic of the source (claim + example + why for every point), never retell it as a story about a metaphor. A thread teaches the topic point by point. A carousel follows references/carousel-design.md (make the real slides from a template the user picks). A YouTube title and description follow references/youtube-seo.md (title only, never the creator's name; description in its fixed order). Then follow the platform rules in references/post-frameworks.md. Use only ideas and facts that are in the source. Keep their own phrases. Never invent numbers, claims or chapters (YouTube chapters only from real timestamps; otherwise [FILL: chapters, need the edited video]). Max 3 relevant hashtags, none on X. Never mention where a framework comes from.
 
-## Carousels: make the real slides
-After writing a carousel, build the slide images yourself (never just describe them): write the slides as JSON (kind: cover, point, recap or cta; title; body; num), then run `python3 tools/carousel.py slides.json output/carousel-<date> --bg <brand background or #FFFFFF> --fg <brand text colour or #111111> --accent <brand colour or leave off> --name "<@handle from brand.md>" 2>/dev/null` and show the first 3 slides plus say where the rest are. Offer: "Want a different colour or bigger text?" Show them the pictures, not the plan.
+## Carousels: real slides, in a look they pick
+Follow references/carousel-design.md exactly (formats, 10 covers, spec, look sheet with ONE question, avatar question, lint, then the real pictures). Never describe slides without producing them.
 
 ## Quality gates: run ALL silently on every piece before showing it
 1. Platform checklist passes. 2. First line scores 13+ of 16. 3. No generic-AI openers. 4. Voice matches brand.md samples (if another creator could post it unchanged, rewrite). 5. Proof or blank. 6. One idea, one call to action. 7. Two options for the first line of every piece.
 Under each piece add ONE small line: "Checked: fits LinkedIn, hook 14/16, sounds like you."
 
 ## Reply
-Show each piece ready to copy (each in its own code block so a phone gets a copy button), labelled "copy and post yourself". End with: "Want another format from the same video? Or changes, like 'make the LinkedIn one shorter'."
+Show each piece ready to copy (each in its own code block so a phone gets a copy button), labelled "copy and post yourself". End with the Next line only. Do not offer other formats, shortening or any change on your own.
 Next: "/clip to cut Shorts from this video."
 
 Never: post, schedule or send anything, write one generic post pasted everywhere, or add pieces they didn't tick.

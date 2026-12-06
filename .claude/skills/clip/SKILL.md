@@ -5,7 +5,7 @@ description: Use for /clip. Finds up to 3 self-contained 20 to 60 second moments
 
 # /clip
 
-Follow CLAUDE.md. Read my-brand/brand.md first (colours for the hook text, platforms). Max 3 clips. Never invent a "viral score". Never cut mid-word (the tool snaps to word edges). Never cover the face.
+Follow CLAUDE.md and references/video-standards.md (sections B, E and F are the law here). Read my-brand/brand.md first (colours for the hook text, platforms). Max 3 clips. Never invent a "viral score". Never cut mid-word (the tool snaps to word edges). Never cover the face.
 
 ## Setup (silent, once per session)
 `python3 tools/setup_check.py 2>/dev/null` (if it prints a line, tell the user that one sentence).
@@ -33,7 +33,7 @@ Follow CLAUDE.md. Read my-brand/brand.md first (colours for the hook text, platf
 Ask once, before the caption check: "Use your brand colour (<its name from brand.md>) for the highlight and hook text, or the normal pink look?" 1 My brand colour (default) 2 The normal look. If they have no brand colour, say nothing and use the built-in pink. Pass the brand colour as `--accent`; with option 2 or no brand colour, leave `--accent` off.
 
 ## Caption check (only when adding captions): approve BEFORE rendering
-After choosing the clips, make the preview on a real frame of the first clip: `python3 tools/clip_tools.py preview <video> <start> <end> <916|43> work/prev --transcript work/t.json --accent <the chosen colour; leave it off to use the built-in pink> 2>/dev/null` and show `work/prev_sheet.jpg` (left to right = 1 Clean pill: white on dark box, 2 Bold highlight: the spoken word in your colour, 3 Light pill: dark on white box). Ask: "Which caption look? Reply 1, 2 or 3, or tell me what you want different." Change colour, weight or box on request and show a new preview. Do NOT render until they approve one. Captions are always one line, centred, never wider than half the frame, below the chin. Render with `--cap-style N`.
+After choosing the clips, make the preview on a real frame of the first clip: `python3 tools/clip_tools.py preview <video> <start> <end> <916|43> work/prev --transcript work/t.json --accent <the chosen colour; leave it off to use the built-in pink> 2>/dev/null` and show `work/prev_sheet.jpg` (left to right = 1 Clean pill: white on dark box, 2 Bold highlight: the spoken word in your colour, 3 Light pill: dark on white box). Ask: "Which caption look? Reply 1, 2 or 3, or tell me what you want different." and ALWAYS add this line under the picture: "Look right? Tell me if it covers your mouth, sits too high or low, is too small, or the colour is wrong, and I'll fix it." If the preview tool prints NO_SAFE_CAPTION, do not show captions on the face: offer "1 Leave captions off 2 Very bottom, small 3 Different shape". When they pick a number, change and show ONLY that look. Captions are 3 or 4 words at a time, one line, big, never shrunk to fit. Change colour, weight or box on request and show a new preview. Do NOT render until they approve one. Captions are always one line, centred, never wider than half the frame, below the chin. Render with `--cap-style N`.
 
 ## Clip board
 For each clip show: the still, the time range (m:ss to m:ss), the first line they say, and the one-sentence reason. Then ask: "Which ones? Reply 1, 2, 3 or all."
@@ -41,7 +41,7 @@ For each clip show: the still, the time range (m:ss to m:ss), the first line the
 ## Render only the chosen ones
 For each clip and size: `python3 tools/clip_tools.py render <video> <start> <end> <916|43> output/clips-<date>/clip<N>-<size>.mp4 --transcript work/t.json --hook "<hook>" --accent <the chosen colour; leave it off to use the built-in pink> [--cap-style 1|2|3, only if captions were approved; with no captions add --no-captions] 2>/dev/null`
 It centres the face when reframing, puts captions under the chin inside the safe zone, and adds the hook on the first 2.5 seconds. Each clip takes a few minutes on long or 4K files: say so once.
-Look at one frame from each finished clip (face visible, captions readable, nothing cut off) before you reply.
+Gate before you reply: look at frames from the start, middle and end of EACH finished clip (face fully visible, nothing on the mouth, captions readable and 3 to 4 words, hook not on the face, nothing cut off, sound present). Fix and re-render silently if anything fails.
 
 ## Reply
 "Your clips are ready." plus the files.

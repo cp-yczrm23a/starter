@@ -87,13 +87,13 @@ def make_caption(words, hi, style, font, ow, accent):
         pad = 26
         while True:
             tw = dummy.textlength(" ".join(toks), font=f)
-            if tw + (2 * pad if style in (1, 3) else 12) <= ow * 0.5 or f.size <= 18: break
+            if tw + (2 * pad if style in (1, 3) else 12) <= ow * 0.7 or f.size <= max(18, int(font.size * 0.85)): break
             f = ImageFont.truetype(f.path, f.size - 2)
     sw = 6 if style in (0, 2) else 0
     text = " ".join(toks)
     bb = dummy.textbbox((0, 0), text, font=f, stroke_width=sw)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    if style == 2: tw += int(dummy.textlength(" ", font=f) * 0.7 * max(len(toks) - 1, 0))
+    if style == 2: tw += int((dummy.textlength(" ", font=f) * 0.7 + 2 * sw) * max(len(toks) - 1, 0))
     H = th + (70 if style in (1, 3) else 40)
     img = Image.new("RGBA", (ow, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(img)
     x0 = (ow - tw) / 2
@@ -108,7 +108,7 @@ def make_caption(words, hi, style, font, ow, accent):
             col = (255, 255, 255, 255)
             if style == 2 and hi == i: col = hex2rgb(accent or "#EC2882") + (255,)
             dr.text((x, 10 - bb[1]), t, font=f, fill=col, stroke_width=sw, stroke_fill=(0, 0, 0, 255))
-            x += dummy.textlength(t, font=f) + dummy.textlength(" ", font=f) * 1.7
+            x += dummy.textlength(t, font=f) + dummy.textlength(" ", font=f) * 1.7 + 2 * sw
     return np.array(img)
 
 def snap(transcript, start, end):
@@ -129,6 +129,29 @@ def snap(transcript, start, end):
         end = ws_in[-1]["e"] + min(0.3, gap_after / 2)
     return start, end
 
+
+def safe_caption_y(size, oh, chin_out, cap_size):
+    """Caption top y that is below the chin and inside the safe zone. None = no honest room (never cover the face)."""
+    if size == "916":
+        y = int(max(chin_out * oh + 70, oh * 0.55)); lim = oh - 430 - cap_size * 2
+    else:
+        y = int(max(chin_out * oh + 40, oh * 0.62)); lim = oh * 0.88 - cap_size
+    return y if y <= lim else None
+
+def group_words(words, font, ow, maxw=4, frac=0.7):
+    """Caption groups: at most 4 words, one line, never wider than 70% of the frame (fewer words, never a smaller font)."""
+    from PIL import Image, ImageDraw
+    d = ImageDraw.Draw(Image.new("RGBA", (1, 1))); groups, cur = [], []
+    for w in words:
+        trial = cur + [w]
+        wide = d.textlength(" ".join(x["w"].upper() for x in trial), font=font) > ow * frac
+        if cur and (len(trial) > maxw or wide):
+            groups.append(cur); cur = []
+        cur.append(w)
+        if re.search(r"[.!?,]$", w["w"]): groups.append(cur); cur = []
+    if cur: groups.append(cur)
+    return groups
+
 def render(video, start, end, size, out, transcript, hook=None, accent=None, captions=True, cap_style=0):
     from PIL import Image, ImageDraw, ImageFont
     if transcript: start, end = snap(transcript, start, end)
@@ -143,16 +166,10 @@ def render(video, start, end, size, out, transcript, hook=None, accent=None, cap
     hook_font = ImageFont.truetype(font_path, int(cap_size * 1.25)) if font_path else font
     # caption y: under the chin, inside the safe zone
     chin_out = (face[2] * info["h"] - cy) / ch if face else 0.55
-    if size == "916":
-        y_cap = int(min(max(chin_out * oh + 70, oh * 0.55), oh - 430 - cap_size * 2))
-    else:
-        y_cap = int(min(max(chin_out * oh + 40, oh * 0.62), oh * 0.88 - cap_size))
-    groups, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(cur) == 3 or re.search(r"[.!?,]$", w["w"]) :
-            groups.append(cur); cur = []
-    if cur: groups.append(cur)
+    y_cap = safe_caption_y(size, oh, chin_out, cap_size) if captions else 0
+    if y_cap is None:
+        print("NO_SAFE_CAPTION: the face is too low or too big for captions below the chin"); sys.exit(3)
+    groups = group_words(words, font, ow)
     cache = {}
     def caption_img(idx, hi=None):
         key = (idx, hi if cap_style == 2 else None)
@@ -222,8 +239,10 @@ def preview(video, start, end, size, prefix, transcript, accent):
     font_path = cplib.find_font(); cap = int(oh * 0.036) if size == "916" else int(oh * 0.05)
     font = ImageFont.truetype(font_path, cap) if font_path else ImageFont.load_default()
     chin = (face[2] * info["h"] - cy) / ch if face else 0.55
-    y_cap = int(min(max(chin * oh + 70, oh * 0.55), oh - 430 - cap * 2)) if size == "916" else int(min(max(chin * oh + 40, oh * 0.62), oh * 0.88 - cap))
-    grp = [w for w in words if w["s"] >= mid["s"] - 0.01][:3] or words[:3]
+    y_cap = safe_caption_y(size, oh, chin, cap)
+    if y_cap is None:
+        print("NO_SAFE_CAPTION: the face is too low or too big for captions below the chin"); sys.exit(3)
+    grp = group_words([w for w in words if w["s"] >= mid["s"] - 0.01] or words, font, ow)[0]
     paths = []
     for st in (1, 2, 3):
         fr = base.copy(); arr = make_caption(grp, 0, st, font, ow, accent)

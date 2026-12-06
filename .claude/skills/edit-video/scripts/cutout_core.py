@@ -11,7 +11,7 @@ Writes:
 import sys, os, subprocess, time
 import numpy as np
 import cv2
-from matte import MatteStream, MODEL_DEFAULT, assess_quality, stray_fraction
+from matte import MatteStream, MODEL_DEFAULT, assess_quality, stray_fraction, fringe_score
 
 
 def make_checkerboard(w, h, tile=40):
@@ -24,7 +24,7 @@ def make_checkerboard(w, h, tile=40):
     return board
 
 
-def run(input_path, out_dir, model_path=MODEL_DEFAULT, max_frames=None):
+def run(input_path, out_dir, model_path=MODEL_DEFAULT, max_frames=None, level=None):
     os.makedirs(out_dir, exist_ok=True)
     cap = cv2.VideoCapture(input_path)
     if not cap.isOpened():
@@ -35,7 +35,9 @@ def run(input_path, out_dir, model_path=MODEL_DEFAULT, max_frames=None):
     n_total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     print(f"input {W}x{H} @ {fps:.2f}fps, {n_total} frames", flush=True)
 
-    stream = MatteStream(model_path)
+    if level is None:
+        level = best_level(input_path, model_path)['level']
+    stream = MatteStream(model_path, level=level)
     checker = make_checkerboard(W, H)
 
     rgba_path = os.path.join(out_dir, "_rgba_raw.rgba")
@@ -141,7 +143,7 @@ def run_preflight(input_path, out_dir, model_path=MODEL_DEFAULT, sample_frames=1
     start = max(0, int(n_total * 0.4) - sample_frames // 2)
     cap.set(cv2.CAP_PROP_POS_FRAMES, start)
 
-    stream = MatteStream(model_path)
+    stream = MatteStream(model_path, level=1)
     checker = make_checkerboard(W, H)
 
     alpha_mins, alpha_maxs, transparent_fracs, flicker_deltas, stray_fracs = [], [], [], [], []
@@ -176,17 +178,83 @@ def run_preflight(input_path, out_dir, model_path=MODEL_DEFAULT, sample_frames=1
     cv2.imwrite(preview_path, comp.astype(np.uint8))
 
     verdict = assess_quality(alpha_mins, alpha_maxs, transparent_fracs, flicker_deltas, stray_fracs)
+    bl = best_level(input_path, model_path)
+    verdict['reasons'] += bl['advice']; verdict['ok'] = verdict['ok'] and bl['ok'] and not bl['advice']
     report_path = os.path.join(out_dir, "preflight_report.txt")
     with open(report_path, "w") as rf:
         rf.write("OK\n" if verdict["ok"] else "CHECK\n")
         for r in verdict["reasons"]:
             rf.write(r + "\n")
+        rf.write(f"level: {bl['level']}\n")
     print(open(report_path).read())
     return {"preview_frame": preview_path, "report": report_path, **verdict}
 
 
+def best_level(input_path, model_path=MODEL_DEFAULT, n=8):
+    """Look at frames from the WHOLE video, try the cleaner settings in order and keep the first one with
+    no leftover wall around the hair or shoulders. Also collects plain-word advice for the user.
+    Returns {level, fringe, stray, advice[], ok}."""
+    cap = cv2.VideoCapture(input_path)
+    W = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)); H = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 60
+    spots = [int(total * (i + 0.5) / n) for i in range(n)]
+    clips = []
+    for sp in spots:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, max(sp - 3, 0)); fr = []
+        for _ in range(4):
+            ok, f = cap.read()
+            if ok: fr.append(f)
+        if len(fr) == 4: clips.append(fr)
+    cap.release()
+    result = None
+    for level in (1, 2, 3, 4):
+        worst_f, worst_s, cents, touch_bottom, touch_side = 0.0, 0.0, [], 0, 0
+        for fr in clips:
+            st = MatteStream(model_path, level=level)
+            for f in fr: a, raw, rgb = st.next(f)
+            st.close()
+            worst_f = max(worst_f, fringe_score(a, fr[-1])); worst_s = max(worst_s, stray_fraction(a))
+            ys, xs = np.where(a > 128)
+            if len(xs):
+                cents.append(xs.mean() / W)
+                touch_bottom += int((a[-3:] > 128).any()); touch_side += int((a[:, :3] > 128).any() or (a[:, -3:] > 128).any())
+        ok = worst_f < 0.03 and worst_s < 0.004
+        result = {"level": level, "fringe": round(worst_f, 3), "stray": round(worst_s, 4), "ok": ok}
+        if ok: break
+    advice = []
+    if not result["ok"]:
+        advice.append("some of your old background is still touching your hair or shoulders in a few moments (even at the strictest cleaning)")
+    if cents and (max(cents) - min(cents)) > 0.12:
+        advice.append("you move around a lot in the frame, which can make the edge shimmer")
+    if clips and touch_side > len(clips) // 2:
+        advice.append("your shoulders or arms run off the sides of the frame")
+    result["advice"] = advice
+    return result
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--preflight":
+    if len(sys.argv) > 1 and sys.argv[1] == "--sheet":
+        # contact sheet over green: 8 moments across the video with the current settings, for the EYE check.
+        # CP_ERASE="x0,y0,x1,y1;..." (fractions) removes a patch, CP_SHAVE=N trims the edge, CP_LEVEL picks strictness.
+        cap = cv2.VideoCapture(sys.argv[2]); total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 60; tiles = []
+        lvl = int(os.environ.get("CP_LEVEL", "3"))
+        for i in range(8):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, max(int(total * (i + 0.5) / 8) - 3, 0)); fr = []
+            for _ in range(4):
+                ok, f = cap.read()
+                if ok: fr.append(f)
+            if len(fr) < 4: continue
+            st = MatteStream(level=lvl)
+            for f in fr: a, _, _ = st.next(f)
+            al = a[:, :, None] / 255.0
+            im = (fr[-1] * al + np.full(fr[-1].shape, (60, 200, 60), np.uint8) * (1 - al)).astype(np.uint8)
+            tiles.append(cv2.resize(im, (360, int(360 * im.shape[0] / im.shape[1]))))
+        sh = tiles[0].shape[0]
+        rows = [np.hstack(tiles[:4]), np.hstack(tiles[4:8])] if len(tiles) == 8 else [np.hstack(tiles)]
+        cv2.imwrite(sys.argv[3], np.vstack(rows)); print(sys.argv[3])
+    elif len(sys.argv) > 1 and sys.argv[1] == "--check":
+        import json; print(json.dumps(best_level(sys.argv[2])))
+    elif len(sys.argv) > 1 and sys.argv[1] == "--preflight":
         inp = sys.argv[2]
         out = sys.argv[3]
         model = sys.argv[4] if len(sys.argv) > 4 else MODEL_DEFAULT

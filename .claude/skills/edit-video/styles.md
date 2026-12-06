@@ -7,7 +7,7 @@ Pink Spotlight, Clean Studio, Newsroom, Magazine Cover, Big Word, Tutorial Split
 A soft pink spotlight behind my head and a clean white search card.
 *Needs cutout.*
 - Background and light: Cut me out of my background. Behind me, a radial pink glow centred just above my head (#ff9fcb fading to a warm beige). A soft pink rim light on one side of me and a faint pink glow around my outline.
-- Text and graphics: A white card with rounded corners, tilted -1.5 degrees, above my head, showing the steps I'm talking about. The field I'm on gets a hot-pink ring. When I finish, the card flips to the result in a big pink italic serif.
+- Text and graphics: A white card with rounded corners, tilted -1.5 degrees (the style's look), above my head with equal padding on every side and the text centred inside the card, showing the steps I'm talking about. The field I'm on gets a hot-pink ring. When I finish, the card flips to the result in a big pink italic serif.
 - Captions: Dark pill (90% black) in Inter ExtraBold white. Key words in Instrument Serif Italic, pink, a bit bigger.
 - 16:9 and 4:3: Me on the right two-thirds, the card on the left, same pink spotlight behind me.
 

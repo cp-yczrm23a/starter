@@ -18,5 +18,8 @@ Run this on EVERY piece of writing before the user sees it. Goal: it reads like 
 14. **Engagement bait:** "Thoughts?", "Agree?", "RT if…", "Comment YES".
 15. **Manufactured vulnerability or invented experience.** Cut it unless the user gave it to you.
 
+16. **Not how a person talks (for scripts that will be spoken).** Read it aloud in your head and smooth anything that sounds written: talk about the topic instead of the script or video itself; replace stock drama lines and repeated phrases with the specific thing that actually happens; use contractions and short sentences, one idea per breath.
+17. **Broken continuity.** Read each paragraph's last line then the next paragraph's first line: the second must follow from the first. Every "it", "this", "that" and "the moment" must point at something already said. Nothing may refer to a point that has not been made yet.
+
 ## Method
 Mark the tells, strongest first. Rewrite (you may merge, split or reorder sentences). Check every original claim is still there. If a sentence is generic, replace it with a specific true detail from the user's brand.md, or [FILL: ...]. Read the result aloud in your head: if it sounds like a brochure or a LinkedIn robot, go again.

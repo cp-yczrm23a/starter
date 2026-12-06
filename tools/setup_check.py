@@ -5,7 +5,7 @@ the LAST printed line is the one plain sentence to tell the user."""
 import importlib, platform, shutil, subprocess, sys
 
 PKGS = {"faster_whisper": "faster-whisper", "cv2": "opencv-python-headless",
-        "numpy": "numpy", "PIL": "pillow", "gdown": "gdown", "yt_dlp": "yt-dlp"}
+        "numpy": "numpy", "PIL": "pillow", "gdown": "gdown", "yt_dlp": "yt-dlp", "pymatting": "pymatting"}
 
 def missing():
     out = []

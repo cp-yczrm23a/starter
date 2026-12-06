@@ -30,7 +30,16 @@ def ensure_model(model_path=MODEL_DEFAULT):
 class MatteStream:
     """Call .next(frame_bgr) for each frame in order; returns (alpha_u8, raw_mask)."""
 
-    def __init__(self, model_path=MODEL_DEFAULT):
+    def __init__(self, model_path=MODEL_DEFAULT, level=1):
+        self.erase = []
+        for part in os.environ.get('CP_ERASE', '').split(';'):
+            try:
+                v = [float(x) for x in part.split(',')]
+                if len(v) == 4: self.erase.append(v)
+            except ValueError:
+                pass
+        self.shave = int(os.environ.get('CP_SHAVE', '0') or 0)
+        self.level = level  # 0 = old behaviour, 1 = clean, 2 = stricter, 3 = strictest
         model_path = ensure_model(model_path)
         base_opts = mp_python.BaseOptions(model_asset_path=model_path)
         options = mp_vision.ImageSegmenterOptions(
@@ -58,9 +67,20 @@ class MatteStream:
         m = med if self.prev_final is None else (0.6 * med + 0.4 * self.prev_final)
         self.prev_final = m
 
-        eroded = cv2.erode(m, self.kernel5)
-        blurred = cv2.GaussianBlur(eroded, (0, 0), sigmaX=1.6)
-        alpha_f = np.clip((blurred - 0.15) / 0.7, 0, 1)
+        if self.level == 0:
+            eroded = cv2.erode(m, self.kernel5)
+            blurred = cv2.GaussianBlur(eroded, (0, 0), sigmaX=1.6)
+            alpha_f = np.clip((blurred - 0.15) / 0.7, 0, 1)
+        else:
+            alpha_f = refine_alpha(m, frame_bgr, self.level)
+        if self.level and self.shave:
+            alpha_f = cv2.erode(alpha_f, np.ones((3, 3), np.uint8), iterations=self.shave)
+        if self.erase:
+            hh, ww = alpha_f.shape
+            for x0, y0, x1, y1 in self.erase:       # patches the eye found: remove them, edges softened
+                m_ = np.ones_like(alpha_f)
+                m_[int(y0 * hh):int(y1 * hh), int(x0 * ww):int(x1 * ww)] = 0
+                alpha_f = alpha_f * cv2.GaussianBlur(m_, (0, 0), 3)
         alpha_u8 = (alpha_f * 255).astype(np.uint8)
 
         self.frame_idx += 1
@@ -68,6 +88,101 @@ class MatteStream:
 
     def close(self):
         self.segmenter.close()
+
+
+LEVELS = {1: dict(reach=0.045, choke=1, kill=26, open=0.0), 2: dict(reach=0.03, choke=2, kill=38, open=0.02), 3: dict(reach=0.02, choke=3, kill=52, open=0.03),
+          4: dict(reach=0.03, choke=3, kill=52, open=0.05, deep=0.04)}
+
+
+def refine_alpha(m, frame_bgr, level=1):
+    """Clean edge: keep only the person, snap the edge to the real picture (hair strands), then remove
+    any pixel that is still the old wall colour. Stricter levels are used when the check finds leftovers."""
+    cfg = LEVELS[level]
+    h, w = m.shape
+    core = (m > 0.5).astype(np.uint8)
+    if cfg['open']:
+        r_ = max(3, int(w * cfg['open']))
+        core = cv2.morphologyEx(core, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r_ * 2 + 1, r_ * 2 + 1)))
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(core, connectivity=8)
+    if n > 1:
+        keep = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+        core = (lab == keep).astype(np.uint8)
+        inv = (1 - core).astype(np.uint8)                       # fill holes inside the person
+        n2, lab2, st2, _ = cv2.connectedComponentsWithStats(inv, connectivity=4)
+        for k in range(1, n2):
+            x, y, ww, hh, a = st2[k]
+            if x > 0 and y > 0 and x + ww < w and y + hh < h:
+                core[lab2 == k] = 1
+    reach = max(3, int(w * cfg["reach"]))
+    near = cv2.dilate(core, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (reach * 2 + 1, reach * 2 + 1))).astype(np.float32)
+    guide = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY)
+    try:
+        g = cv2.ximgproc.guidedFilter(guide, np.clip(m, 0, 1).astype(np.float32), max(4, w // 140), 2e-3)
+    except Exception:
+        g = cv2.GaussianBlur(m, (0, 0), 2)
+    a = np.clip((g - 0.4) / 0.25, 0, 1) * near
+    if cfg["choke"]:
+        a = cv2.erode(a, np.ones((3, 3), np.uint8), iterations=cfg["choke"])
+    # colour kill: pixels near the edge that still look like the old wall
+    outside = m < 0.05
+    if outside.sum() > 500:
+        bg = np.median(frame_bgr[outside].reshape(-1, 3), axis=0)
+        dist = np.linalg.norm(frame_bgr.astype(np.float32) - bg.astype(np.float32), axis=2)
+        band = cv2.dilate(core, np.ones((reach * 2 + 1,) * 2, np.uint8)) - cv2.erode(core, np.ones((reach + 1,) * 2, np.uint8))
+        cand = ((band > 0) & (dist < cfg["kill"]) & (a < 0.98)).astype(np.uint8)
+        # only wall that is connected to the outside may go; light parts INSIDE the person (eye whites, teeth, nails) stay
+        n_, lab_, st_, _ = cv2.connectedComponentsWithStats(cand, connectivity=8)
+        outside_zone = cv2.dilate((m < 0.05).astype(np.uint8), np.ones((5, 5), np.uint8))
+        keepk = np.zeros(n_, bool)
+        for k_ in range(1, n_):
+            x_, y_, w_, h_, _a = st_[k_]
+            if outside_zone[y_:y_ + h_, x_:x_ + w_][lab_[y_:y_ + h_, x_:x_ + w_] == k_].any():
+                keepk[k_] = True
+        cand = keepk[lab_].astype(np.uint8)
+        a = np.where(cand > 0, 0, a)
+    if cfg.get("deep"):
+        # strictest: let the picture itself decide near the edge. GrabCut learns the person's colours (skin, hair, clothes)
+        # and the wall's colours, then re-decides only the thin band around the edge, so wall patches go and hair stays.
+        sc = 400.0 / w if w > 400 else 1.0
+        sm = cv2.resize(frame_bgr, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)
+        cs = cv2.resize(core, (sm.shape[1], sm.shape[0]), interpolation=cv2.INTER_NEAREST)
+        e = max(3, int(sm.shape[1] * cfg["deep"]))
+        k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (e * 2 + 1, e * 2 + 1))
+        e2 = max(3, int(sm.shape[1] * cfg['deep'] * 2))
+        sure_fg = cv2.erode(cs, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (e2 * 2 + 1, e2 * 2 + 1))); maybe = cv2.dilate(cs, k)
+        gm = np.full(cs.shape, cv2.GC_BGD, np.uint8)
+        gm[maybe > 0] = cv2.GC_PR_BGD; gm[cs > 0] = cv2.GC_PR_FGD; gm[sure_fg > 0] = cv2.GC_FGD
+        try:
+            bgm = np.zeros((1, 65), np.float64); fgm = np.zeros((1, 65), np.float64)
+            cv2.grabCut(sm, gm, None, bgm, fgm, 3, cv2.GC_INIT_WITH_MASK)
+            res = ((gm == cv2.GC_FGD) | (gm == cv2.GC_PR_FGD)).astype(np.uint8)
+            res = cv2.resize(res, (w, h), interpolation=cv2.INTER_LINEAR)
+            n3, lab3, st3, _ = cv2.connectedComponentsWithStats(res, connectivity=8)
+            if n3 > 1:
+                res = (lab3 == 1 + int(np.argmax(st3[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
+            a = np.minimum(a, cv2.GaussianBlur(res.astype(np.float32), (0, 0), 1.5) * 1.0)
+            a = np.maximum(a, 0)
+        except Exception:
+            pass
+    return cv2.GaussianBlur(a.astype(np.float32), (0, 0), 0.9)
+
+
+def fringe_score(alpha_u8, frame_bgr):
+    """How much of the cut edge still looks like the old wall (0 = clean). Plain number for the check."""
+    a = alpha_u8 > 128
+    if a.sum() < 1000:
+        return 1.0
+    k = np.ones((3, 3), np.uint8)
+    edge = cv2.dilate(a.astype(np.uint8), k, iterations=6) - cv2.erode(a.astype(np.uint8), k, iterations=6)
+    outside = alpha_u8 < 10
+    if outside.sum() < 500 or edge.sum() == 0:
+        return 0.0
+    bg = np.median(frame_bgr[outside].reshape(-1, 3), axis=0)
+    dist = np.linalg.norm(frame_bgr.astype(np.float32) - bg.astype(np.float32), axis=2)
+    ring = (edge > 0) & (alpha_u8 > 20)
+    if ring.sum() == 0:
+        return 0.0
+    return float(((dist < 30) & ring).sum()) / float(ring.sum())
 
 
 def disc_kernel(radius):

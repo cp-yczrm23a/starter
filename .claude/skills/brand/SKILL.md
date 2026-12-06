@@ -13,7 +13,10 @@ Follow CLAUDE.md (one question per message, numbered choices, plain words, never
 3. "What's the one problem you help them fix?" Give one example answer, such as "Beginners who film videos but never get views."
 4. "Where do you post? Pick all that apply." 1 X 2 LinkedIn 3 Instagram 4 TikTok 5 YouTube 6 YouTube Shorts
 5. "How do you want to sound? Pick up to 2." 1 Warm 2 Bold 3 Funny 4 Calm 5 Expert 6 Hype
-6. "Paste 1 to 3 of your own posts or scripts that did well, so I can copy your voice. Or say skip." If they paste a link, open it and read their posts (web search the handle or fetch the page). Only if it truly fails because the site refuses automatic readers (X, Instagram and TikTok do), say ONE friendly line and move on: "That app doesn't let me read it. Quickest way: take a screenshot of 2 or 3 of your best posts and attach it here (tap +), or say skip and I'll learn your voice as we go." Never say you couldn't open it and stop.
+6. "To learn your voice, send the links to 2 or 3 of your best posts. (On X: tap the share icon on a post, tap Copy link, paste it here.) Or paste the text, or say skip."
+   - X post links (they contain /status/): run `python3 tools/x_post.py "<link1>" "<link2>" 2>/dev/null` and read the text it prints. Never show the user the command.
+   - If it prints FAILED, or they gave only a profile link, say ONE friendly line and move on: "X won't let me read profiles. Send the links to 2 or 3 of your best posts (tap the share icon on a post, then Copy link), or take a screenshot of them, or say skip." Never say you couldn't open it and stop.
+   - Links from other places (a website, newsletter, YouTube, LinkedIn): open them and read them.
 7. "Any results you can prove? Like followers, clients, sales or a win. These are the only numbers I will ever use. Or say skip."
 8. "Your brand colours?" 1 Type the colour codes 2 Upload your logo or a screenshot and I'll pull them out 3 I don't have any, show me 3 palettes 4 Skip (no colour: every style keeps its own original look)
    - Option 2: read the colours from the image yourself. Option 3: show 3 palettes (named, with colour swatches) and let them pick. Never ask for colour codes the user doesn't know.

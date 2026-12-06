@@ -5,6 +5,8 @@ description: Edit a talking-head video in one of 36 saved styles (or the user's 
 
 # edit-video
 
+FIRST read references/video-standards.md (the locked rules for looking first, advising before work, cutouts, framing, captions, pop-ups and the pre-delivery gate). Those rules beat everything below.
+
 The user is not technical. Be brief. Never ask them to type code. Any clear yes ("yes", "approved", "go ahead", "looks good") is approval.
 
 **Keep it light and fast:** don't read files you don't need. Files next to this one: `styles.md` (read only the section for the chosen style), `my-settings.md` (brand colours, caption spellings, saved styles), `previews/` (pictures), `scripts/` (cutout/blur/background code, used only by those three commands). Install tools only when you're about to make a picture or video, and do it in the background while you talk.
@@ -18,9 +20,12 @@ The user is not technical. Be brief. Never ask them to type code. Any clear yes 
 - **Feedback:** apply it silently, reply with ONLY the updated storyboard/thumbnail plus "Anything to change, or is it approved?" No before/after, no commentary.
 - **Approval:** render everything silently. Reply with ONLY the finished file(s) and "Your video is ready."
 - **Cut-out is automatic.** If a style needs the person cut out, just do it (`scripts/cutout_core.py`) — never send the user anywhere else to do it, never ask what to cut out.
-- **Preview before any full render that uses a cut-out.** For `/edit-video cutout`, `/edit-video blur`, `/edit-video background`, and any style that cuts the person out: silently run `python3 scripts/cutout_core.py --preflight <input_video> <a_temp_dir>` first (it checks ~15 frames from partway through the clip, takes a few seconds, never renders the full video). Read `preflight_report.txt`.
-  - First line `OK` → continue straight to the full silent render.
-  - First line `CHECK` → stop. Show them `preview_frame.png` (the one checked-against-checkerboard frame) and say plainly, in one short line, what it shows (the report's reason, in plain words — e.g. "part of your background is showing through as a faint patch near your shoulder"). Then ask exactly: **"Continue anyway, blur your background instead of cutting it out, or just clean up the footage without changing the background — which would you like?"** Act on their answer; never render the full cut-out video on a flagged preview without asking first.
+- **Check the cutout BEFORE the storyboard and before any render.** For `/edit-video cutout`, `blur`, `background`, and any style that cuts the person out: silently run `python3 scripts/cutout_core.py --check <input_video>` (looks at 8 moments across the WHOLE video, tries three strictness levels by itself, and reports `ok`, the `level` that worked and plain `advice`). Never deliver the first, lazy attempt: the full render always uses the level the check found.
+  - `ok: true` and no advice → carry on silently.
+  - ALWAYS run the look-and-fix loop in references/video-standards.md section D (green-screen contact sheet, look, erase patches, shave, raise the level) until the sheet is clean. A clean cutout is possible, so keep going; do not give up after one pass.
+  - `ok: false` or any advice, and the loop still cannot get it clean after 5 rounds (leftover wall around hair or shoulders, you move a lot so it may shimmer, shoulders run off the sides, the wall matches hair or clothes) → STOP and advise first, in the standards' format: what you saw in plain words (for example "your hair is loose and your wall is close to its colour"), what it would cause ("grey patches or shimmer"), then numbered choices, your pick first: 1 Blur your real background instead (clean) 2 A style that keeps your background 3 Change the style's background colour so the cutout edge hides 4 Try the cutout anyway. Add one tip for next time ("film with your hair tied back or against a plain, darker wall"). Never render a dirty cutout without this conversation.
+- **Storyboard is always a visual page of stills** (see Storyboard below), never a video, never text only.
+- **Changing shape (9:16, 4:3, 16:9):** run `python3 tools/reframe.py analyze <video>` first and follow standards section E. Never put a tall video inside a wide frame as a block; never stretch. Show ONE still of the new shape before rendering.
 - Keep every question short, one message, tap-friendly. Put commands in their own fenced code block.
 - Never claim you checked audio you cannot hear. Never state a timestamp you did not verify.
 
@@ -56,20 +61,20 @@ If this is the first `/edit-video` command this session, run setup (see "Experie
 **After approval:** render only the chosen sizes, 1080p (or lower if the source is), the source's frame rate, no watermark. Short audio crossfade (<150ms) at every cut so nothing pops. Music quiet under the voice. Save to `output/<style>-<date>/` with plain names (`word-pop-916.mp4`, `thumbnail-916.jpg`). Check a frame from each scene against the rules before sending.
 
 ## /edit-video cutout
-Cuts the person out onto a transparent background. No questions (unless the preflight below flags something). Silently:
+Cuts the person out onto a transparent background. No questions (unless the cutout check flags something). Silently:
 1. If this is the first `/edit-video` command this session, run setup (see "Experience rules" above).
-2. Run the mandatory preflight (see "Experience rules" above) on a temp dir. If it says `CHECK`, show the preview frame and ask the three-option question before doing anything else.
+2. Run the cutout check (see "Experience rules" above). If it is not ok or has advice, advise first with choices before anything else.
 3. `python3 scripts/cutout_core.py <input_video> output/cutout-<date>/` — this downloads the official Google model on first use (~250KB, silent) and writes `cutout.webm` (transparent VP9, colour = original frame) plus `preview_transparency_check.mp4` (the same thing over a grey checkerboard, so the user can actually SEE the transparency — many players show empty space as solid black or white instead).
 4. Before replying, open `output/cutout-<date>/alpha_report.txt` and confirm alpha min is 0 and max is 255 and a meaningful share of pixels are transparent. Don't just assume the cutout worked.
 5. Reply with only: "Your video is ready." plus `cutout.webm` and the checkerboard preview, labelled as a preview.
-Best results: plain background, steady camera, one person, close/medium shot. Curly/loose hair can leave thin gaps or a faint light halo at the top, especially on fast head turns, and a busy background can leave faint patches bleeding through away from the person — the preflight above is there to catch this before the full render; if you still notice either on the finished video, say so plainly in one short line rather than hiding it.
+Best results: plain background, steady camera, one person, close/medium shot. Curly/loose hair can leave thin gaps or a faint light halo at the top, especially on fast head turns, and a busy background can leave faint patches bleeding through away from the person — the cutout check above catches this before the full render and picks the cleaner setting by itself. Never deliver a result with leftovers.
 
 ## /edit-video blur
-If this is the first `/edit-video` command this session, run setup (see "Experience rules" above) before anything else. Same cutout under the hood (same mandatory preflight first), but blurs the real background (disc-kernel "lens" blur with a soft highlight boost, not a flat gaussian) and keeps the person sharp on top of it — no background swap. Ask ONE question: **"How blurry? Light, medium or strong."** Then silently run `scripts/blur_core.py <input_video> output/blur-<date>/ <light|medium|strong>` and reply "Your video is ready." with `blur.mp4`.
+If this is the first `/edit-video` command this session, run setup (see "Experience rules" above) before anything else. Same cutout under the hood (same cutout check first), but blurs the real background (disc-kernel "lens" blur with a soft highlight boost, not a flat gaussian) and keeps the person sharp on top of it — no background swap. Ask ONE question: **"How blurry? Light, medium or strong."** Then silently run `scripts/blur_core.py <input_video> output/blur-<date>/ <light|medium|strong>` and reply "Your video is ready." with `blur.mp4`.
 
 ## /edit-video background
 **Only when they actually ask for a background change.** Never generate, draw, or show a background otherwise — don't bring this up on your own. **Talking-head videos only** (plain background, steady camera, one person, close/medium shot). If the uploaded video is clearly not that, say so kindly and point to a cutout-free style instead (see the list in the "Background" question above).
-1. If this is the first `/edit-video` command this session, run setup (see "Experience rules" above) before anything else. Then run the mandatory preflight (see "Experience rules" above). If it says `CHECK`, show the preview frame and ask the three-option question; only continue with the steps below if they say to continue anyway.
+1. If this is the first `/edit-video` command this session, run setup (see "Experience rules" above) before anything else. Then run the cutout check (see "Experience rules" above); if not ok or it has advice, advise first and only continue if they choose to.
 2. Ask: **"Want me to use a photo you upload, or should I draw a background for this video?"**
 3. If they have a photo: ask them to upload a photo of a room (not a screenshot with app buttons), and optionally a brand colour and/or a short name/logo text for the wall. Prefer their own photo over drawing one whenever they have one.
 4. If they want one drawn: **there is no preset list to choose from, and nothing is drawn until they ask.** Look at what the video is actually about (and the talking-head framing: close-up gets walls/shelves/window light; only mid/wide shots can show desks/sofas; floors only on wide shots) and compose ONE scene that fits, using `scripts/bg_toolkit.py`'s drawing primitives directly in a short script — don't reuse a fixed scene from a past job. **Keep it simple and clean: a soft gradient plus one or two large, softly blurred shapes (a glow, a vignette, a loose bokeh cluster) is enough.** Avoid detailed hand-drawn objects (plants, shelves of books, patterned rugs) and stripes or repeating patterns — on a small phone screen these read as cheap clip-art, not a real room. These are soft illustrations, not photos — don't oversell them. Save the result as a PNG.
@@ -78,7 +83,9 @@ If this is the first `/edit-video` command this session, run setup (see "Experie
 7. Silently run `scripts/background_core.py <input_video> output/background-<date>/ <bg_image.png> <blur> [brand R,G,B]`. Show ONE frame preview (two options, Natural vs With your brand colour, if a brand colour was given) — this is mandatory, never skip straight to the full render. Ask "Which one, or any changes?", then render the full video silently on approval. Reply "Your video is ready." with `background.mp4`.
 
 ## Rules for every frame
-- Nothing covers the face. Captions sit under the chin, never near the mouth, easy to read.
+- Nothing covers the face. Captions sit under the chin on the chest area, never near the mouth, 3 or 4 words at a time, one line, big enough to read on a phone, never shrunk to fit. Ask every time you show captions: "Look right? Tell me if it covers your mouth, sits too high or low, is too small, or the colour is wrong."
+- Pop-ups and cards are centred, with equal padding and text centred inside the box. They tilt ONLY if the style says so (Pink Spotlight does). Check for accidental slant and uneven gaps before showing.
+- The person fills the frame the way they did in the original (head near the top, body to the bottom edge), never shrunk into the middle.
 - 9:16: keep text out of the top 250px, bottom 420px and right 160px.
 - Graphics land on the word they illustrate.
 - Camera: at most one or two slow, small zoom-ins (4–6%) on the single biggest moments, unless the style has its own camera move. Never zoom captions or graphics.
