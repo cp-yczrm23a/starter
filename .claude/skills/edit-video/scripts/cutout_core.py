@@ -203,9 +203,13 @@ def best_level(input_path, model_path=MODEL_DEFAULT, n=8):
         cap.set(cv2.CAP_PROP_POS_FRAMES, max(sp - 3, 0)); fr = []
         for _ in range(4):
             ok, f = cap.read()
-            if ok: fr.append(f)
+            if ok:
+                if max(f.shape[:2]) > 1920:     # 4K phone video: judge on a 1080p-sized copy (same answer, about 4x faster)
+                    s_ = 1920.0 / max(f.shape[:2]); f = cv2.resize(f, None, fx=s_, fy=s_, interpolation=cv2.INTER_AREA)
+                fr.append(f)
         if len(fr) == 4: clips.append(fr)
     cap.release()
+    W = clips[0][0].shape[1] if clips else W
     result = None
     for level in (1, 2, 3, 4):
         worst_f, worst_s, cents, touch_bottom, touch_side = 0.0, 0.0, [], 0, 0

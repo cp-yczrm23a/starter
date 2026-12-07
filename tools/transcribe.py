@@ -11,8 +11,11 @@ def main():
     wav = tempfile.mktemp(suffix=".wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", wav], check=True)
     model = WhisperModel("small", device="cpu", compute_type="int8")
+    # Whisper tidies speech by default and silently drops stumbles, repeated words and restarts, which is exactly what /clean must see.
+    # A prompt written WITH disfluencies makes it write them down (verbatim), so the cleaner works from what was really said.
+    verbatim = "Umm, uh, so, I, I mean, my name is, my name is, uh, you know, like, so what I, what I want to say is, hmm, okay."
     segs, info = model.transcribe(wav, word_timestamps=True, language=lang, vad_filter=False,
-                                  condition_on_previous_text=False)
+                                  condition_on_previous_text=False, initial_prompt=verbatim)
     words, segments = [], []
     for sg in segs:
         segments.append({"text": sg.text.strip(), "s": round(sg.start, 2), "e": round(sg.end, 2)})

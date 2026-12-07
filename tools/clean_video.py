@@ -234,7 +234,22 @@ def analyze(tj, out, script=None):
         t = max(t, b)
     if t < dur: keep.append([round(t, 3), round(dur, 3)])
     keep = [k for k in keep if k[1] - k[0] > 0.08]
+    # final safety check: a phrase (4+ words) still said twice in what is KEPT would play as a repeat. Flag it so the take can be chosen.
+    kept_words = [w for w in words if any(a_ - 0.02 <= (w["s"] + w["e"]) / 2 <= b_ + 0.02 for a_, b_ in keep)]
+    toks = [norm(w["w"]) for w in kept_words]; seen = {}; repeat_warnings = []
+    for i in range(len(toks) - 3):
+        g = tuple(toks[i:i + 4])
+        if not all(g): continue
+        if g in seen and kept_words[i]["s"] - kept_words[seen[g]]["s"] > 2.0:
+            j = seen[g]
+            if not any(abs(r["second_at"] - kept_words[i]["s"]) < 3 for r in repeat_warnings):
+                repeat_warnings.append({"phrase": " ".join(w["w"] for w in kept_words[i:i + 6]),
+                                        "first_at": round(kept_words[j]["s"], 2), "second_at": round(kept_words[i]["s"], 2)})
+        else:
+            seen.setdefault(g, i)
+    report["repeat_warnings"] = len(repeat_warnings)
     json.dump({"duration": dur, "keep": keep, "cuts": [dict(s=round(c[0], 2), e=round(c[1], 2), why=c[2]) for c in cuts],
+               "repeat_warnings": repeat_warnings,
                "report": report, "removed_takes": removed, "skipped_script_lines": skipped,
                "new_duration": round(sum(b - a for a, b in keep), 1)}, open(out, "w"), indent=1)
     print(out)

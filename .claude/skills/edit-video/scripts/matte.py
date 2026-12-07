@@ -81,7 +81,7 @@ class MatteStream:
                 m_ = np.ones_like(alpha_f)
                 m_[int(y0 * hh):int(y1 * hh), int(x0 * ww):int(x1 * ww)] = 0
                 alpha_f = alpha_f * cv2.GaussianBlur(m_, (0, 0), 3)
-        alpha_u8 = (alpha_f * 255).astype(np.uint8)
+        alpha_u8 = (np.nan_to_num(alpha_f, nan=0.0).clip(0, 1) * 255).astype(np.uint8)
 
         self.frame_idx += 1
         return alpha_u8, raw_mask, rgb
@@ -117,7 +117,13 @@ def refine_alpha(m, frame_bgr, level=1):
     near = cv2.dilate(core, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (reach * 2 + 1, reach * 2 + 1))).astype(np.float32)
     guide = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY)
     try:
-        g = cv2.ximgproc.guidedFilter(guide, np.clip(m, 0, 1).astype(np.float32), max(4, w // 140), 2e-3)
+        # the edge-aware filter returns NaN (-> an empty cutout) on very large frames such as 4K phone video, so run it at a safe size
+        gs = min(1.0, 1080.0 / max(h, w))
+        gsm = cv2.resize(guide, None, fx=gs, fy=gs, interpolation=cv2.INTER_AREA) if gs < 1 else guide
+        msm = cv2.resize(np.clip(m, 0, 1).astype(np.float32), (gsm.shape[1], gsm.shape[0]), interpolation=cv2.INTER_AREA) if gs < 1 else np.clip(m, 0, 1).astype(np.float32)
+        g = cv2.ximgproc.guidedFilter(gsm, msm, max(4, gsm.shape[1] // 140), 2e-3)
+        if gs < 1: g = cv2.resize(g, (w, h), interpolation=cv2.INTER_LINEAR)
+        if not np.isfinite(g).all(): raise ValueError("bad values")
     except Exception:
         g = cv2.GaussianBlur(m, (0, 0), 2)
     a = np.clip((g - 0.4) / 0.25, 0, 1) * near
