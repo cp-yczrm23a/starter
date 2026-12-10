@@ -89,17 +89,17 @@ def make_caption(words, hi, style, font, ow, accent):
             tw = dummy.textlength(" ".join(toks), font=f)
             if tw + (2 * pad if style in (1, 3) else 12) <= ow * 0.7 or f.size <= max(18, int(font.size * 0.85)): break
             f = ImageFont.truetype(f.path, f.size - 2)
-    sw = 6 if style in (0, 2) else 0
+    sw = 6 if style == 0 else 0
     text = " ".join(toks)
     bb = dummy.textbbox((0, 0), text, font=f, stroke_width=sw)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    if style == 2: tw += int((dummy.textlength(" ", font=f) * 0.7 + 2 * sw) * max(len(toks) - 1, 0))
-    H = th + (70 if style in (1, 3) else 40)
+    H = th + (64 if style else 40)  # style>0: box padding 26 on all four sides (+6 margin)
     img = Image.new("RGBA", (ow, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(img)
     x0 = (ow - tw) / 2
-    if style in (1, 3):
-        box = (32, 32, 40, 235) if style == 1 else (255, 255, 255, 240)
+    if style:
+        box = (32, 32, 40, 235) if style in (1, 2) else (255, 255, 255, 240)
         dr.rounded_rectangle((x0 - 26, 6, x0 + tw + 26, H - 6), radius=(H - 12) // 2, fill=box)
+    if style in (1, 3):
         dr.text((x0 - bb[0], (H - th) / 2 - bb[1]), text, font=f,
                 fill=(255, 255, 255, 255) if style == 1 else (32, 24, 32, 255))
     else:
@@ -107,8 +107,8 @@ def make_caption(words, hi, style, font, ow, accent):
         for i, t in enumerate(toks):
             col = (255, 255, 255, 255)
             if style == 2 and hi == i: col = hex2rgb(accent or "#EC2882") + (255,)
-            dr.text((x, 10 - bb[1]), t, font=f, fill=col, stroke_width=sw, stroke_fill=(0, 0, 0, 255))
-            x += dummy.textlength(t, font=f) + dummy.textlength(" ", font=f) * 1.7 + 2 * sw
+            dr.text((x, ((H - th) / 2 if style == 2 else 10) - bb[1]), t, font=f, fill=col, stroke_width=0 if style == 2 else sw, stroke_fill=(0, 0, 0, 255))
+            x += dummy.textlength(t, font=f) + dummy.textlength(" ", font=f) * (1.7 if style == 0 else 1.0) + 2 * sw
     return np.array(img)
 
 def snap(transcript, start, end):
@@ -133,13 +133,13 @@ def snap(transcript, start, end):
 def safe_caption_y(size, oh, chin_out, cap_size):
     """Caption top y that is below the chin and inside the safe zone. None = no honest room (never cover the face)."""
     if size == "916":
-        y = int(max(chin_out * oh + 70, oh * 0.55)); lim = oh - 430 - cap_size * 2
+        y = int(max(chin_out * oh + 70, oh * 0.64)); lim = oh - 430 - cap_size * 2
     else:
         y = int(max(chin_out * oh + 40, oh * 0.62)); lim = oh * 0.88 - cap_size
     return y if y <= lim else None
 
-def group_words(words, font, ow, maxw=4, frac=0.7):
-    """Caption groups: at most 4 words, one line, never wider than 70% of the frame (fewer words, never a smaller font)."""
+def group_words(words, font, ow, maxw=3, frac=0.5):
+    """Caption groups: 2 to 3 words at most, one line, never wider than 50% of the frame (fewer words, never a smaller font)."""
     from PIL import Image, ImageDraw
     d = ImageDraw.Draw(Image.new("RGBA", (1, 1))); groups, cur = [], []
     for w in words:
@@ -152,21 +152,31 @@ def group_words(words, font, ow, maxw=4, frac=0.7):
     if cur: groups.append(cur)
     return groups
 
+def pick_crop(info, size, face, captions=True, cap_size=40):
+    """Crop window with a caption spot below the chin. If the face is too low for captions (common in tall phone
+    videos), push in gently (up to 1.4x, never below ~700 px wide) so the face moves up. Returns (cx,cy,cw,ch,y_cap,zoom)."""
+    ow, oh = cplib.SIZES[size]
+    for zoom in (1.0, 1.12, 1.25, 1.4):
+        cx, cy, cw, ch = cplib.crop_window(info, size, face, zoom)
+        if zoom > 1.0 and cw < 700: break
+        chin_out = (face[2] * info["h"] - cy) / ch if face else 0.55
+        y_cap = safe_caption_y(size, oh, chin_out, cap_size) if captions else 0
+        if y_cap is not None: return cx, cy, cw, ch, y_cap, zoom
+    return cx, cy, cw, ch, None, zoom
+
 def render(video, start, end, size, out, transcript, hook=None, accent=None, captions=True, cap_style=0):
     from PIL import Image, ImageDraw, ImageFont
     if transcript: start, end = snap(transcript, start, end)
     info = cplib.probe(video); dur = end - start
     face = cplib.face_box(video, start, dur)
-    cx, cy, cw, ch = cplib.crop_window(info, size, face)
     ow, oh = cplib.SIZES[size]; fps = min(30, round(info["fps"]) or 30)
     words = cplib.load_words(transcript, start, end) if captions else []
     font_path = cplib.find_font()
     cap_size = int(oh * 0.036) if size == "916" else int(oh * 0.05)
     font = ImageFont.truetype(font_path, cap_size) if font_path else ImageFont.load_default()
     hook_font = ImageFont.truetype(font_path, int(cap_size * 1.25)) if font_path else font
-    # caption y: under the chin, inside the safe zone
-    chin_out = (face[2] * info["h"] - cy) / ch if face else 0.55
-    y_cap = safe_caption_y(size, oh, chin_out, cap_size) if captions else 0
+    # caption y: under the chin, inside the safe zone (pushes in gently if the face is too low)
+    cx, cy, cw, ch, y_cap, zoom = pick_crop(info, size, face, captions, cap_size)
     if y_cap is None:
         print("NO_SAFE_CAPTION: the face is too low or too big for captions below the chin"); sys.exit(3)
     groups = group_words(words, font, ow)
@@ -194,6 +204,10 @@ def render(video, start, end, size, out, transcript, hook=None, accent=None, cap
                     fill=hex2rgb(accent or "#EC2882") + (255,), stroke_width=5, stroke_fill=(0, 0, 0, 255))
         hook_arr = np.array(img)
     hook_y = 270 if size == "916" else int(oh * 0.06)
+    if hook_arr is not None and face:    # never put the hook on the head: skip it when there is no air above the hair
+        head_top = ((face[1] - (face[2] - face[1]) * 1.9) * info["h"] - cy) / ch * oh
+        if hook_y + hook_arr.shape[0] + 12 > head_top:
+            hook_arr = None; print("HOOK_SKIPPED: no room above the head in this shape, so no hook text (never on the face)", file=sys.stderr)
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(dur), "-i", video,
                             "-vf", f"crop={cw}:{ch}:{cx}:{cy},scale={ow}:{oh}:flags=lanczos,fps={fps}",
                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -229,7 +243,8 @@ def preview(video, start, end, size, prefix, transcript, accent):
     from PIL import Image, ImageFont
     start, end = snap(transcript, start, end)
     info = cplib.probe(video); face = cplib.face_box(video, start, end - start)
-    cx, cy, cw, ch = cplib.crop_window(info, size, face); ow, oh = cplib.SIZES[size]
+    ow, oh = cplib.SIZES[size]; cap = int(oh * 0.036) if size == "916" else int(oh * 0.05)
+    cx, cy, cw, ch, y_cap, zoom = pick_crop(info, size, face, True, cap)
     words = cplib.load_words(transcript, start, end)
     mid = words[min(len(words) - 1, max(2, len(words) // 3))]
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(mid["s"] + 0.1), "-i", video, "-frames:v", "1",
@@ -238,8 +253,6 @@ def preview(video, start, end, size, prefix, transcript, accent):
     base = np.frombuffer(raw, np.uint8).reshape(oh, ow, 3)
     font_path = cplib.find_font(); cap = int(oh * 0.036) if size == "916" else int(oh * 0.05)
     font = ImageFont.truetype(font_path, cap) if font_path else ImageFont.load_default()
-    chin = (face[2] * info["h"] - cy) / ch if face else 0.55
-    y_cap = safe_caption_y(size, oh, chin, cap)
     if y_cap is None:
         print("NO_SAFE_CAPTION: the face is too low or too big for captions below the chin"); sys.exit(3)
     grp = group_words([w for w in words if w["s"] >= mid["s"] - 0.01] or words, font, ow)[0]

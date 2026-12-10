@@ -46,7 +46,7 @@ A perfectly clean cutout IS possible; it just takes looking and fixing, not one 
 
 ## F. Captions
 - Place: below the chin, on the chest, never on the face, never covering the mouth. The tools compute this from the face. If there is no honest room (face too big or too low), the tool says NO_SAFE_CAPTION. Then say: "Captions would cover your face in this shape. 1 Leave captions off 2 Put them at the very bottom in small type 3 Keep the shape you had." Never place captions on a face.
-- 3 or 4 words at a time, ONE line, big and easy to read on a phone, never shrink the type to fit more words (use fewer words instead). Width about 70% of the frame at most.
+- 2 to 3 words at a time (never more), ONE line, big and easy to read on a phone, never shrink the type to fit more words (use fewer words instead). Width 50% of the frame at most.
 - Every time you show caption looks, ask at the bottom: "Look right? Tell me if it covers your mouth, sits too high or low, is too small, or the colour is wrong, and I'll fix it." Say it every time so the user knows they can give feedback.
 - When the user picks one look, change ONLY that one and show only that one. Never rebuild all three.
 - No caption that was not asked for. Existing burned-in captions are kept, never doubled.
@@ -63,3 +63,14 @@ A perfectly clean cutout IS possible; it just takes looking and fixing, not one 
 
 ## I. Tone when something goes wrong
 Short, calm, no blame, no tool words: what is happening, what you did or will do, the choices. Never "Are you normal?" moments: the user should never have to push.
+
+## Layout rules for EVERY style (set by the owner, 8 Dec; they beat anything in a style recipe)
+1. **Captions: 2 to 3 words, one line, never wider than 50% of the frame.** Never a sentence.
+2. **9:16:** the person fills the frame, so the caption sits on the chest: clear gap under the chin, box centre at about 62 to 78% of the height, bottom of the box at least 300 px above the bottom edge. Never on the neck.
+3. **4:3 and 16:9:** the caption is NEVER stuck to the body. If the person is centred, centre it on the frame under the chin. If the person is on the right with something on the left, centre it in the left area, under the graphic, near the bottom. Only side-by-side styles where the person sits in a tile (Tutorial Split, Podcast Clip, App World, Bento Grid, Inside the Post, Sticky Diary, Pink Frame) keep the caption on the tile.
+4. **Nothing on screen = person centred.** In 4:3 and 16:9 the person only moves to the side while a pop-up, card or illustration is showing, and slides back to the centre when it goes. Word Pop, Studio Pop and any style with an empty side start centred.
+5. **Bars that belong at the bottom (ticker, lower bar) go at the very bottom edge in every shape**, under the caption, never on the chest.
+6. **Cutout: every gap in hair or braids must show the NEW background.** Tiny see-through holes may never show the old wall. The kit's matte clears them (`clear_hair_holes`). Before showing any cutout, look at a close-up of the hair on the NEW background colour and fix gaps first.
+7. **Fonts are the ones in the recipe and ship in `tools/fonts/`.** No Arial, no Impact, no default system fonts. Never tell the user a font is missing.
+9. **Full hard-rule checklist: `references/style-quality-gate.md`** (caption height and equal padding, contrast, pop-ups only from the transcript, centring, cutout checks, premium bar). It beats rules 2 and 3 above where they differ (captions sit at chest height, away from face and neck, above the platform UI zone).
+8. **Every still or frame shown to the user carries the style name** so they can point at it ("Studio Pop, 4:3").

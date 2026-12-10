@@ -67,6 +67,5 @@ Positive first. Then the core problem. Then specific recommendations with an exa
 
 ## Resources
 - Positioning guide: https://drive.google.com/file/d/1T2CwX2uKyNYaUXSOZ5PedrGt7rYDpvLN/view
-- Banner ideas: banner inspiration post on X (add the link here).
-- Portfolio sites list: portfolio sites post on X (add the link here).
-[FILL: paste the two X links above so buyers get them.]
+- Banner ideas: https://x.com/iamveektoria_/status/2107428655307903182
+- Portfolio sites list: https://x.com/iamveektoria_/status/2039285299293847790

@@ -6,3 +6,5 @@ This kit includes the following open-source pieces. Their licences allow use and
 - **Fonts Inter and Instrument Serif** (`tools/carousel_engine/fonts/`): SIL Open Font License 1.1. Licence texts are in the same folder (`OFL-Inter.txt`, `OFL-InstrumentSerif.txt`).
 - **Selfie segmentation model** (`tools/selfie_segmenter.tflite`, and the copy in `.claude/skills/edit-video/scripts/` if present): Google MediaPipe, Apache License 2.0.
 - **Face detector** (`tools/haarcascade_frontalface_default.xml`): OpenCV, distributed under its own licence header inside the file.
+
+- **Fonts in `tools/fonts/`** (Inter, Instrument Serif, Playfair Display, Poppins, Montserrat, Bricolage Grotesque, Caveat, JetBrains Mono): SIL Open Font License 1.1. Licence texts are in the same folder (`OFL-*.txt`).

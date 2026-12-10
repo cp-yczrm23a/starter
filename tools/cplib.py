@@ -99,7 +99,7 @@ def person_box(video, start, dur, n=5, width=480):
     except Exception:
         return None
 
-def crop_window(info, size, face):
+def crop_window(info, size, face, zoom=1.0):
     """Pixel crop (x, y, w, h) in the source for the target aspect, centred on the face."""
     W, H = info["w"], info["h"]
     ow, oh = SIZES[size]
@@ -108,11 +108,13 @@ def crop_window(info, size, face):
         cw, ch = int(H * ar) // 2 * 2, H
     else:
         cw, ch = W, int(W / ar) // 2 * 2
+    if zoom > 1.0:                                  # gentle push-in (smaller window, same shape)
+        cw, ch = int(cw / zoom) // 2 * 2, int(ch / zoom) // 2 * 2
     cx = (face[0] if face else 0.5) * W
     cy = (face[1] if face else 0.5) * H
     x = int(min(max(cx - cw / 2, 0), W - cw)) // 2 * 2
     # keep the head in the upper-middle: vertical crop only when source is taller than target
-    y = int(min(max(cy - ch * 0.38, 0), H - ch)) // 2 * 2 if ch < H else 0
+    y = int(min(max(cy - ch * 0.38, 0), H - ch)) // 2 * 2 if ch < H else 0   # head stays in the upper-middle
     return x, y, cw, ch
 
 def find_font(bold=True):

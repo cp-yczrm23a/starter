@@ -5,7 +5,7 @@ description: Edit a talking-head video in one of 36 saved styles (or the user's 
 
 # edit-video
 
-FIRST read references/video-standards.md (the locked rules for looking first, advising before work, cutouts, framing, captions, pop-ups and the pre-delivery gate). Those rules beat everything below.
+FIRST read references/video-standards.md AND references/style-quality-gate.md (the owner's hard-rule checklist; run its final self-check on real frames in all shapes before showing anything) (the locked rules for looking first, advising before work, cutouts, framing, captions, pop-ups and the pre-delivery gate). Those rules beat everything below.
 
 The user is not technical. Be brief. Never ask them to type code. Any clear yes ("yes", "approved", "go ahead", "looks good") is approval.
 
@@ -66,7 +66,8 @@ Cuts the person out onto a transparent background. No questions (unless the cuto
 2. Run the cutout check (see "Experience rules" above). If it is not ok or has advice, advise first with choices before anything else.
 3. `python3 scripts/cutout_core.py <input_video> output/cutout-<date>/` — this downloads the official Google model on first use (~250KB, silent) and writes `cutout.webm` (transparent VP9, colour = original frame) plus `preview_transparency_check.mp4` (the same thing over a grey checkerboard, so the user can actually SEE the transparency — many players show empty space as solid black or white instead).
 4. Before replying, open `output/cutout-<date>/alpha_report.txt` and confirm alpha min is 0 and max is 255 and a meaningful share of pixels are transparent. Don't just assume the cutout worked.
-5. Reply with only: "Your video is ready." plus `cutout.webm` and the checkerboard preview, labelled as a preview.
+5. Look at a close-up of the hair on a solid colour first: no old wall may show through gaps in curly hair or braids. Fix before showing.
+6. Reply with only: "Your video is ready." plus `cutout.webm` and the checkerboard preview, labelled as a preview, then ONE line: "Next: ..." naming the next command.
 Best results: plain background, steady camera, one person, close/medium shot. Curly/loose hair can leave thin gaps or a faint light halo at the top, especially on fast head turns, and a busy background can leave faint patches bleeding through away from the person — the cutout check above catches this before the full render and picks the cleaner setting by itself. Never deliver a result with leftovers.
 
 ## /edit-video blur
@@ -83,9 +84,9 @@ If this is the first `/edit-video` command this session, run setup (see "Experie
 7. Silently run `scripts/background_core.py <input_video> output/background-<date>/ <bg_image.png> <blur> [brand R,G,B]`. Show ONE frame preview (two options, Natural vs With your brand colour, if a brand colour was given) — this is mandatory, never skip straight to the full render. Ask "Which one, or any changes?", then render the full video silently on approval. Reply "Your video is ready." with `background.mp4`.
 
 ## Rules for every frame
-- Nothing covers the face. Captions sit under the chin on the chest area, never near the mouth, 3 or 4 words at a time, one line, big enough to read on a phone, never shrunk to fit. Ask every time you show captions: "Look right? Tell me if it covers your mouth, sits too high or low, is too small, or the colour is wrong."
+- Nothing covers the face. Captions sit on the chest (clear gap under the chin, never on face or neck, above the platform button zone), in a box with equal padding on all four sides and strong contrast, 2 to 3 words at a time, one line, 50% of the width at most (4:3 and 16:9: see "Layout rules for EVERY style" in references/video-standards.md; the caption is never stuck to the body), big enough to read on a phone, never shrunk to fit. Ask every time you show captions: "Look right? Tell me if it covers your mouth, sits too high or low, is too small, or the colour is wrong."
 - Pop-ups and cards are centred, with equal padding and text centred inside the box. They tilt ONLY if the style says so (Pink Spotlight does). Check for accidental slant and uneven gaps before showing.
-- The person fills the frame the way they did in the original (head near the top, body to the bottom edge), never shrunk into the middle.
+- The person fills the frame the way they did in the original (head near the top, body to the bottom edge). In 4:3 and 16:9, when nothing is on screen, the person is centred; they move to the side only while a pop-up or card is showing.
 - 9:16: keep text out of the top 250px, bottom 420px and right 160px.
 - Graphics land on the word they illustrate.
 - Camera: at most one or two slow, small zoom-ins (4–6%) on the single biggest moments, unless the style has its own camera move. Never zoom captions or graphics.

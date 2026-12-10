@@ -15,7 +15,7 @@ The person using it is usually on a phone and not technical. Everything must be 
 9. Save every file you change to the main branch (commit and push) so it is there next session. Never tell the user about git.
 
 10. QUALITY BEFORE SHOWING (the user must never have to complain). Check your own work first and fix it. Any video, picture or writing you would have to apologise for does not get shown. If something will not come out well, say so BEFORE you start and give 2 or 3 choices (see references/video-standards.md). Never hand over a result and wait to be told what is wrong. Never reply "you're right, I missed that"; you should have caught it.
-11. Every command that touches a video: read references/video-standards.md first. Every command that writes: read references/writing-craft.md and references/humanizer.md. YouTube title or description: references/youtube-seo.md. Carousel: references/carousel-design.md.
+11. Every command that touches a video: read references/video-standards.md AND references/style-quality-gate.md first and run the gate's final self-check on real frames before showing anything. Every command that writes: read references/writing-craft.md and references/humanizer.md. YouTube title or description: references/youtube-seo.md. Carousel: references/carousel-design.md.
 12. End a result with the one "Next:" line only. Never add suggestions the user did not ask for (like "make the LinkedIn one shorter" when they did not pick LinkedIn).
 
 ## Where things are

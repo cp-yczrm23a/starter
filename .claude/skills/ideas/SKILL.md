@@ -37,7 +37,7 @@ If the YouTube tool finds nothing, use web search (e.g. "<topic> best performing
 
 ## Show 5 idea cards (not a table)
 Each card: **Idea for you** (title) / **Proof:** the clickable link to the original post or video, its numbers and "Nx their usual" when known (so they can open it and see it themselves) / **Why it worked:** one line / **Your angle:** one line (their story or proof) / **Best as:** X post, thread, carousel, Short or YouTube video.
-Then ask: "Pick one (reply 1 to 5) and I'll write the script."
+End with the one line: "Next: pick one (reply 1 to 5) and I'll write the script."
 Save all 5 to my-brand/ideas.md with today's date.
 When they pick, start /script with that idea and that length already filled in. Do not ask the topic again.
 

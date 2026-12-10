@@ -170,7 +170,41 @@ def refine_alpha(m, frame_bgr, level=1):
             a = np.maximum(a, 0)
         except Exception:
             pass
+    a = clear_hair_holes(a, m, frame_bgr)
     return cv2.GaussianBlur(a.astype(np.float32), (0, 0), 0.9)
+
+
+def clear_hair_holes(a, m, frame_bgr, win_frac=0.022, dens=0.28, lum_min=95):
+    """Tiny see-through gaps in curly hair or braids must show the NEW background, not the old wall.
+    A hole = a light pixel sitting inside a dark hair mass, in the head area only. The face (skin, eyes, teeth) is
+    protected, and so is the body below the head, so nothing but hair gaps can go."""
+    h, w = a.shape
+    ys = np.where((a > 0.5).any(axis=1))[0]
+    if len(ys) < 50:
+        return a
+    top = int(ys[0]); ylim = top + int(0.32 * h)                  # head and hair area only
+    f = frame_bgr.astype(np.float32); lum = f.mean(axis=2)
+    dark = ((lum < 80) & (a > 0.5)).astype(np.float32)
+    win = max(9, int(w * win_frac) | 1)
+    d = cv2.blur(dark, (win, win))                                # how much of the neighbourhood is hair
+    light = np.clip((lum - (lum_min - 15)) / 30, 0, 1)
+    # protect the face: the skin patch nearest the top of the person, as a filled outline
+    ycc = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2YCrCb)
+    skin = ((ycc[..., 1] > 133) & (ycc[..., 1] < 182) & (ycc[..., 2] > 75) & (ycc[..., 2] < 140) & (lum > 45) & (a > 0.5)).astype(np.uint8)
+    skin[ylim:, :] = 0
+    skin = cv2.morphologyEx(skin, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    n_, lab_, st_, _ = cv2.connectedComponentsWithStats(skin, connectivity=8)
+    protect = np.zeros((h, w), np.uint8)
+    cands = [k for k in range(1, n_) if st_[k, cv2.CC_STAT_AREA] > 0.008 * w * h]
+    if cands:
+        k = max(cands, key=lambda k: st_[k, cv2.CC_STAT_AREA])
+        pts = cv2.findNonZero((lab_ == k).astype(np.uint8))
+        cv2.fillConvexPoly(protect, cv2.convexHull(pts), 1)
+        protect = cv2.dilate(protect, np.ones((int(w * 0.01) | 1,) * 2, np.uint8))
+    hole = light * np.clip((d - dens) / 0.12, 0, 1) * (a > 0.02) * (1 - protect)
+    hole[ylim:, :] = 0
+    hole = cv2.GaussianBlur(hole, (0, 0), 0.7)
+    return np.clip(a * (1 - hole), 0, 1)
 
 
 def fringe_score(alpha_u8, frame_bgr):
