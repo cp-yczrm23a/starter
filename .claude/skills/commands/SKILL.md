@@ -17,11 +17,11 @@ Show this list, short and friendly, in this order (list a command only if its sk
 - `/brand`: tell me about your brand once (niche, audience, voice), so everything fits you
 - `/ideas`: content ideas from what is working right now in your niche, with links (needs `/brand`)
 - `/script`: a researched, ready-to-film script on any topic, in your voice
-- `/optimize-x-profile`: a better X profile
+- `/optimize-x-profile` (or `/optimize-profile`): a better X profile
 
 **Get more from one video**
 - `/clip`: turn a finished video into up to 3 short vertical clips
-- `/repurpose`: turn a video or transcript into the written posts you pick (you post them yourself)
+- `/repurpose` (or `/post`): turn a video or transcript into the written posts you pick (you post them yourself)
 
 **Help**
 - `/commands`: this list

@@ -1,0 +1,87 @@
+{
+ "name": "Word Pop",
+ "slug": "word-pop",
+ "cutout": true,
+ "tile": false,
+ "caption_box": null,
+ "palette": [
+  "#18b4f4",
+  "#ff3b3b"
+ ],
+ "needs_graphics": true,
+ "rubrics": [
+  {
+   "id": "S01",
+   "rule": "Background and light match the recipe: Cut me out. A clean light wall. A coloured glow appears behind me on every key word.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S02",
+   "rule": "Signature graphics are present and built as the recipe says: On big moments, a solid colour card (blue, red or white) fills the background BEHIND me with one giant word. My face always stays on screen.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S03",
+   "rule": "Captions follow the recipe: Up to 3 words at a time on one line under my chin. The key word is bigger and coloured (blue #18B4F4 or red #FF3B3B). Each word pops in with a little blur.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S04",
+   "rule": "Caption box colour and text colour are exactly the recipe's and the same in all three shapes",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S05",
+   "rule": "4:3 and 16:9 layout follows the recipe: Me on the right, cards fill the left.",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "4:3",
+    "16:9"
+   ]
+  },
+  {
+   "id": "S06",
+   "rule": "9:16 layout follows the recipe above, with her at her natural filmed framing and the 9:16 safe zones kept",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "9:16"
+   ]
+  },
+  {
+   "id": "S07",
+   "rule": "Only the recipe's colours appear (plus the buyer's brand colours, black, white and greys)",
+   "how": "element colours in every layout file",
+   "auto": "palette"
+  },
+  {
+   "id": "S08",
+   "rule": "Only fonts from tools/fonts/ appear",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S09",
+   "rule": "Matches previews/word-pop.jpg in background, layout and kind of pop-up; the blue silhouette is never copied, resized to or repositioned for",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S10",
+   "rule": "Background is changed to the style's own (cutout used) and the cutout is clean",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S11",
+   "rule": "The style's signature element is visible at least once in every 5 seconds and never idle or frozen",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S12",
+   "rule": "The look is the same from the first frame to the last (no style drift, no changed colours or fonts half-way)",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S13",
+   "rule": "House rule: Not empty: add a calm tinted background tone behind her, a soft frosted caption box, and the big word with the outline-over-body effect, plus a small label line. Caption sits at the chest zone, not floating high.",
+   "how": "look at real frames of this style and compare to the recipe"
+  }
+ ]
+}

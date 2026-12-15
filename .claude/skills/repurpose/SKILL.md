@@ -17,7 +17,7 @@ First time only, say once: "Repurposing means you make something once and use it
    If brand.md lists their platforms, pre-select those and say so. NEVER write anything they did not tick.
 
 ## Write
-Follow references/writing-craft.md and run references/humanizer.md on every piece: the piece must TEACH the topic of the source (claim + example + why for every point), never retell it as a story about a metaphor. A thread teaches the topic point by point. A carousel follows references/carousel-design.md (make the real slides from a template the user picks). A YouTube title and description follow references/youtube-seo.md (title only, never the creator's name; description in its fixed order). Then follow the platform rules in references/post-frameworks.md. Use only ideas and facts that are in the source. Keep their own phrases. Never invent numbers, claims or chapters (YouTube chapters only from real timestamps; otherwise [FILL: chapters, need the edited video]). Max 3 relevant hashtags, none on X. Never mention where a framework comes from.
+Follow references/writing-craft.md and run references/humanizer.md on every piece: the piece must TEACH the topic of the source (claim + example + why for every point), never retell it as a story about a metaphor. A thread teaches the topic point by point. A carousel follows references/carousel-design.md (make the real slides from a template the user picks). A YouTube title and description follow references/youtube-seo.md (title only, never the creator's name; description in its fixed order). Then follow the platform rules in references/post-frameworks.md. Use only ideas and facts that are in the source. Keep their own phrases. Never invent numbers, claims or chapters (YouTube chapters only from real timestamps; otherwise [FILL: chapters, need the edited video]). No hashtags on any platform. Put the search words in the first line instead. Never mention where a framework comes from.
 
 ## Carousels: real slides, in a look they pick
 Follow references/carousel-design.md exactly (formats, 10 covers, spec, look sheet with ONE question, avatar question, lint, then the real pictures). Never describe slides without producing them.
@@ -31,3 +31,9 @@ Show each piece ready to copy (each in its own code block so a phone gets a copy
 Next: "/clip to cut Shorts from this video."
 
 Never: post, schedule or send anything, write one generic post pasted everywhere, or add pieces they didn't tick.
+
+
+Last check before showing any piece: search it for "#" followed by a letter and delete every such word. Never show a hashtag.
+
+## Rubric gate (mandatory before showing anything)
+Save the draft to work/draft.txt and run `python3 tools/rubric_check.py text work/draft.txt --skill repurpose --answers work/text_answers.json`. Answer every LOOK rubric (see tools/text_rubrics.py) with evidence only after really checking. Any FAIL = rewrite and re-check, up to 3 times; never show a draft that is not VIABLE. Never show the buyer rubric ids or scores.

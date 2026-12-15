@@ -1,0 +1,65 @@
+"""Rubrics for the video commands that have no style: /clean, /clip, /edit-video cutout, blur, background.
+Used with:  python3 tools/rubric_check.py video <file.mp4> --kind clean --shape 9:16 --source <orig> --answers work/clean_answers.json
+Each kind = a subset of the universal rubrics (by id) plus its own LOOK rubrics (answered with evidence)."""
+def rng(a, b): return [f"U{n:02d}" for n in range(a, b + 1)]
+BASE = rng(1, 3) + rng(7, 10) + rng(12, 17) + rng(19, 26)
+KINDS = {
+ "clean": {"universal": BASE + ["U11"], "extra": [
+   ("C01", "Sound is continuous; the video is the same length as its audio", "auto:av_match"),
+   ("C02", "Every earlier take is gone and the LAST take of each line is kept (re-transcribed and compared)", None),
+   ("C03", "No filler words and no stutter or restart left", None),
+   ("C04", "Long silences are cut to about 0.2 s; deliberate pauses are kept", None),
+   ("C05", "No more than 40% of the speech was cut, or the buyer chose it", None),
+   ("C06", "With a script: every script line present, nothing extra said; skipped lines were reported after the result", None),
+   ("C07", "Every cut lands between words with a crossfade of 150 ms or less; no click", None),
+   ("C08", "Her face is never cut off or shrunk when a size was chosen; only shapes reframe.py allowed", None),
+   ("C09", "No captions, graphics, music or style were added", None),
+   ("C10", "The result message: file, one line about earlier takes, one 'Next:' line; no tool words", None),
+   ("C11", "Output starts on a complete sentence and ends on a complete sentence", None),
+   ("C12", "The picture is never frozen or black at a cut", None),
+   ("C13", "Output was RE-TRANSCRIBED and read straight through: the story makes sense", None),
+   ("C14", "Bad Drive link handled in plain words (missing file vs private link); no command or error shown", None),
+   ("C15", "A video under 3 seconds or with no sound was stopped with one plain sentence", None)]},
+ "clip": {"universal": BASE + rng(27, 34) + ["U11"], "extra": [
+   ("K01", "Clip is 20 to 60 seconds (aim 30 to 45), or 10 to 15 if the buyer chose shorter clips", "auto:duration_clip"),
+   ("K02", "Starts on the claim, question or first line of the story; never 'so', 'and', 'but', 'this', 'that', 'as I said'", None),
+   ("K03", "One complete idea with a finished end; passes the stranger test with no earlier context", None),
+   ("K04", "Strong first 3 seconds, no um or so at the start", None),
+   ("K05", "No two clips overlap or make the same point; at most 3 clips", None),
+   ("K06", "Cuts land on word edges, never mid-word", None),
+   ("K07", "Face is centred and fully visible in the first, middle and last frames", None),
+   ("K08", "Captions (if on): 2 to 3 words, under the chin with a clear gap, inside the safe zone, readable, not doubled over burned-in captions", None),
+   ("K09", "Hook text (if any): 8 words or fewer, taken from what is said, on the first 2.5 s, never on the head", None),
+   ("K10", "Hook promises nothing the clip does not deliver", None),
+   ("K11", "Sound is present and level; no click at the cut", None),
+   ("K12", "The clip works as a standalone Short with a real ending, not a teaser", None),
+   ("K13", "Brand colour used for highlight/hook only if the buyer chose it", None),
+   ("K14", "The caption preview was approved before rendering", None),
+   ("K15", "HOOK_SKIPPED and NO_SAFE_CAPTION were explained in one line with choices", None),
+   ("K16", "Size is exactly 1080x1920 (9:16) or 1440x1080 (4:3)", "auto:resolution"),
+   ("K17", "The video the buyer picked was used (not silently the last edit)", None),
+   ("K18", "Result message: files, one 'Next:' line; no tool words", None),
+   ("K19", "No 'viral score' or invented number anywhere", None),
+   ("K20", "Frames from start, middle and end of EACH clip were looked at", None)]},
+ "cutout": {"universal": BASE + rng(27, 28) + ["U33", "U34", "U63", "U64", "U71", "U72"], "extra": [
+   ("O01", "The cutout check was run first and the wait was told before the long render", None),
+   ("O02", "Green-screen contact sheet of 8 moments was looked at and is clean", None),
+   ("O03", "alpha_report: min 0 and max at least 250, a meaningful share transparent", None),
+   ("O04", "Hair close-up on the NEW colour: no old wall in gaps", None),
+   ("O05", "Checked on white, black and a colour; one frame with hands moving and one with a head turn", None),
+   ("O06", "No flicker, no halo, no jagged edge, no lost lipstick or eye whites", None),
+   ("O07", "Transparent preview over a checkerboard was provided and labelled as a preview", None),
+   ("O08", "If the check could not get it clean the buyer got the numbered choices before any render", None)]},
+ "blur": {"universal": BASE + rng(27, 28) + ["U33", "U34", "U63", "U64", "U71", "U72"], "extra": [
+   ("B01", "The question was asked once: Light, Medium or Strong", None),
+   ("B02", "Background is a real lens blur with soft highlights, not a flat gaussian", None),
+   ("B03", "The person is sharp on top with a clean edge (hair included)", None),
+   ("B04", "Cutout check and wait message happened first", None),
+   ("B05", "No raw frame file was left on disk", None)]},
+ "background": {"universal": BASE + rng(27, 28) + ["U33", "U34", "U63", "U64", "U71", "U72"], "extra": [
+   ("G01", "Only done because the buyer asked for a background change; talking-head video only", None),
+   ("G02", "A real photo was used if the buyer had one; a drawn one is simple (soft gradient and glows), never clip-art", None),
+   ("G03", "Blur level chosen (None/Light/Medium/Strong) and applied", None),
+   ("G04", "One preview frame (two options if a brand colour) was shown and approved before the full render", None),
+   ("G05", "Brand colour added as a soft glow, never a flat painted wall; any name or logo is an exact-spelling overlay", None)]},
+}

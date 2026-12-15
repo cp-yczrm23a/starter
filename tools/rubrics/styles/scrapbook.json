@@ -1,0 +1,87 @@
+{
+ "name": "Scrapbook",
+ "slug": "scrapbook",
+ "cutout": true,
+ "tile": false,
+ "caption_box": null,
+ "palette": [
+  "#2b2420",
+  "#c4593f"
+ ],
+ "needs_graphics": true,
+ "rubrics": [
+  {
+   "id": "S01",
+   "rule": "Background and light match the recipe: Cut me out and turn me into a sticker: a thick white outline around me plus a soft shadow. Background: cream lined paper with a pink margin line and paper grain.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S02",
+   "rule": "Signature graphics are present and built as the recipe says: A handwritten blue title (Caveat) with a red underline that draws itself. A taped polaroid of the app. A yellow sticky note with my steps that tick and get circled in red as I say them. Round stickers ('SEARCH!', 'VIRAL ONLY') that pop in.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S03",
+   "rule": "Captions follow the recipe: White paper strip, slightly tilted, with a bit of pink tape. Black Bricolage ExtraBold; key words get a yellow highlighter swipe.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S04",
+   "rule": "Caption box colour and text colour are exactly the recipe's and the same in all three shapes",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S05",
+   "rule": "4:3 and 16:9 layout follows the recipe: Me on the right, the notebook items stacked on the left.",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "4:3",
+    "16:9"
+   ]
+  },
+  {
+   "id": "S06",
+   "rule": "9:16 layout follows the recipe above, with her at her natural filmed framing and the 9:16 safe zones kept",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "9:16"
+   ]
+  },
+  {
+   "id": "S07",
+   "rule": "Only the recipe's colours appear (plus the buyer's brand colours, black, white and greys)",
+   "how": "element colours in every layout file",
+   "auto": "palette"
+  },
+  {
+   "id": "S08",
+   "rule": "Only these fonts appear: Caveat",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S09",
+   "rule": "Matches previews/scrapbook.jpg in background, layout and kind of pop-up; the blue silhouette is never copied, resized to or repositioned for",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S10",
+   "rule": "Background is changed to the style's own (cutout used) and the cutout is clean",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S11",
+   "rule": "The style's signature element is visible at least once in every 5 seconds and never idle or frozen",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S12",
+   "rule": "The look is the same from the first frame to the last (no style drift, no changed colours or fonts half-way)",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S13",
+   "rule": "House rule: Palette: cream paper, dark ink text (#2b2420), one muted accent (terracotta #c4593f) and a soft yellow only as a highlighter BEHIND dark text. Caption = dark text on a paper strip, never yellow on white. Headings never cross the ruled lines or the red margin line: place text between lines, left of the margin.",
+   "how": "look at real frames of this style and compare to the recipe"
+  }
+ ]
+}

@@ -44,3 +44,6 @@ When they pick, start /script with that idea and that length already filled in. 
 Start straight with the ideas. Put "Copy the format, never the words. Big accounts' views are not what a new account gets." as one small line at the END, never at the top.
 
 Never: invent view counts, show anything under 3x, list an idea without a proof link, reword a competitor's title and call it new.
+
+## Rubric gate (mandatory before showing anything)
+Save the draft to work/draft.txt and run `python3 tools/rubric_check.py text work/draft.txt --skill ideas --answers work/text_answers.json`. Answer every LOOK rubric (see tools/text_rubrics.py) with evidence only after really checking. Any FAIL = rewrite and re-check, up to 3 times; never show a draft that is not VIABLE. Never show the buyer rubric ids or scores.

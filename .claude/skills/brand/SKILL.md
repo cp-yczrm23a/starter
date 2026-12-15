@@ -21,7 +21,7 @@ Follow CLAUDE.md (one question per message, numbered choices, plain words, never
 8. "Your brand colours?" 1 Type the colour codes 2 Upload your logo or a screenshot and I'll pull them out 3 I don't have any, show me 3 palettes 4 Skip (no colour: every style keeps its own original look)
    - Option 2: read the colours from the image yourself. Option 3: show 3 palettes (named, with colour swatches) and let them pick. Never ask for colour codes the user doesn't know.
 9. "What should people do after they watch?" 1 Follow me 2 Join my newsletter 3 Buy my product (paste link) 4 Book a call 5 Comment or DM a keyword
-10. (optional) "Anything you never want to talk about, or words you never use? Or say skip."
+10. (optional) "Any names I must always spell right in your captions? Like your name, your brand or product. Or say skip." (Separate from topics to avoid: if they also name topics or words they never use, put those under Never talk about.)
 
 Skip any question the user already answered earlier in the chat. If an answer is unclear, ask ONE short follow-up instead of guessing.
 
@@ -30,6 +30,7 @@ Show one screen: who, problem, platforms, voice, proof, colours, call to action.
 
 ## On approval
 - Save my-brand/brand.md with these headings: Name and topic, Who it is for, The problem I fix, Platforms, Voice, Sample posts (voice samples), Proof bank (only what they gave you), Colours, Call to action, Never talk about.
+- ALSO save my-brand/words.txt, one name per line: their name and brand/product names from questions 1, 9 and 10. Captions and video transcripts read this file automatically so names are spelled right. Never ask for this file by name.
 - If they chose a colour, ALSO copy it into .claude/skills/edit-video/my-settings.md under "My brand colours". If they skipped, leave Colours empty: nothing is forced, every style keeps its own built-in palette.
 - Save to the main branch (see CLAUDE.md rule 9).
 - Reply: "Your brand is saved." Next: "/ideas to find what to post, or /script if you already have a topic."
@@ -42,3 +43,6 @@ Ask: "What do you want to change?" 1 Who it's for 2 Voice 3 Proof 4 Colours 5 Ca
 In ANY command, when the user mentions a new win, ask once: "Want me to add that to your proof?" If yes, add it to the proof bank exactly as they said it.
 
 Never: ask two questions at once, ask for colour codes the user doesn't know, or invent proof.
+
+## Rubric gate (mandatory before showing anything)
+Save the draft to work/draft.txt and run `python3 tools/rubric_check.py text work/draft.txt --skill brand --answers work/text_answers.json`. Answer every LOOK rubric (see tools/text_rubrics.py) with evidence only after really checking. Any FAIL = rewrite and re-check, up to 3 times; never show a draft that is not VIABLE. Never show the buyer rubric ids or scores.

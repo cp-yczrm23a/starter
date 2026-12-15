@@ -1,0 +1,78 @@
+{
+ "name": "Ink Notebook",
+ "slug": "ink-notebook",
+ "cutout": false,
+ "tile": true,
+ "caption_box": "dark",
+ "palette": [
+  "#f8f1e7"
+ ],
+ "needs_graphics": true,
+ "rubrics": [
+  {
+   "id": "S01",
+   "rule": "Background and light match the recipe: as in the recipe",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S02",
+   "rule": "Signature graphics are present and built as the recipe says: as in the recipe",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S03",
+   "rule": "Captions follow the recipe: as in the recipe",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S04",
+   "rule": "Caption box colour is dark in this shape (the same in all three shapes)",
+   "how": "caption box fill in every layout file",
+   "auto": "caption_colour"
+  },
+  {
+   "id": "S05",
+   "rule": "9:16 layout follows the recipe above, with her at her natural filmed framing and the 9:16 safe zones kept",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "9:16"
+   ]
+  },
+  {
+   "id": "S06",
+   "rule": "Only the recipe's colours appear (plus the buyer's brand colours, black, white and greys)",
+   "how": "element colours in every layout file",
+   "auto": "palette"
+  },
+  {
+   "id": "S07",
+   "rule": "Only these fonts appear: Inter, Instrument Serif, Poppins",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S08",
+   "rule": "Matches previews/ink-notebook.jpg in background, layout and kind of pop-up; the blue silhouette is never copied, resized to or repositioned for",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S09",
+   "rule": "Her real background stays (no cutout); no cutout artefacts anywhere",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S10",
+   "rule": "The style's signature element is visible at least once in every 5 seconds and never idle or frozen",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S11",
+   "rule": "The look is the same from the first frame to the last (no style drift, no changed colours or fonts half-way)",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S12",
+   "rule": "House rule: Reference = her ContentPilot launch video (watched frame by frame, 9 Dec). Real look: cream graph-paper background; Poppins ExtraBold UPPERCASE headings in charcoal with ONE pink line; flat line-icons (charcoal 8 px outline, pink fill: hourglass, desk, screen with play); white pill labels with soft shadow (\"THE PROCESS\"); pink numbered circles with Poppins Bold caps labels; real device mockups (phone, laptop) with a pink highlight ring; me in a small white-bordered rounded tile bottom-right, 24 px margins, soft shadow. The tile shows HEAD AND A LITTLE NECK only (face fills it, never body or shoulders). Talking shots use her real room, a lower-left uppercase Poppins Bold tag with a short pink underline. NEVER use serif italic for headings. Ask \"Is this for TikTok?\" once; if yes, lift the 9:16 tile to 300 px above the bottom. When a pop-up already says the words, show no caption.",
+   "how": "look at real frames of this style and compare to the recipe"
+  }
+ ]
+}

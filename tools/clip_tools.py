@@ -205,9 +205,9 @@ def render(video, start, end, size, out, transcript, hook=None, accent=None, cap
         hook_arr = np.array(img)
     hook_y = 270 if size == "916" else int(oh * 0.06)
     if hook_arr is not None and face:    # never put the hook on the head: skip it when there is no air above the hair
-        head_top = ((face[1] - (face[2] - face[1]) * 1.9) * info["h"] - cy) / ch * oh
+        head_top = ((face[1] - (face[2] - face[1]) * 0.6) * info["h"] - cy) / ch * oh
         if hook_y + hook_arr.shape[0] + 12 > head_top:
-            hook_arr = None; print("HOOK_SKIPPED: no room above the head in this shape, so no hook text (never on the face)", file=sys.stderr)
+            hook_arr = None; print("HOOK_SKIPPED: no room above the head in this shape, so no hook text (never on the face)")
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(dur), "-i", video,
                             "-vf", f"crop={cw}:{ch}:{cx}:{cy},scale={ow}:{oh}:flags=lanczos,fps={fps}",
                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)

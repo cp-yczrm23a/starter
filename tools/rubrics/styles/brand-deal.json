@@ -1,0 +1,84 @@
+{
+ "name": "Brand Deal",
+ "slug": "brand-deal",
+ "cutout": true,
+ "tile": false,
+ "caption_box": null,
+ "palette": [],
+ "needs_graphics": true,
+ "rubrics": [
+  {
+   "id": "S01",
+   "rule": "Background and light match the recipe: Linen-beige background. Me cut out and smaller, at the bottom, with soft faded sides.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S02",
+   "rule": "Signature graphics are present and built as the recipe says: The real app screen floats above me. The title shows only for the first 2 seconds. A numbered list on a dark box later.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S03",
+   "rule": "Captions follow the recipe: One word at a time, Montserrat ExtraBold caps, white with a soft shadow.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S04",
+   "rule": "Caption box colour and text colour are exactly the recipe's and the same in all three shapes",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S05",
+   "rule": "4:3 and 16:9 layout follows the recipe: Screen on the left, me on the right.",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "4:3",
+    "16:9"
+   ]
+  },
+  {
+   "id": "S06",
+   "rule": "9:16 layout follows the recipe above, with her at her natural filmed framing and the 9:16 safe zones kept",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "9:16"
+   ]
+  },
+  {
+   "id": "S07",
+   "rule": "Only the recipe's colours appear (plus the buyer's brand colours, black, white and greys)",
+   "how": "element colours in every layout file",
+   "auto": "palette"
+  },
+  {
+   "id": "S08",
+   "rule": "Only these fonts appear: Montserrat",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S09",
+   "rule": "Matches previews/brand-deal.jpg in background, layout and kind of pop-up; the blue silhouette is never copied, resized to or repositioned for",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S10",
+   "rule": "Background is changed to the style's own (cutout used) and the cutout is clean",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S11",
+   "rule": "The style's signature element is visible at least once in every 5 seconds and never idle or frozen",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S12",
+   "rule": "The look is the same from the first frame to the last (no style drift, no changed colours or fonts half-way)",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S13",
+   "rule": "House rule: The caption never touches the face or the pop-up. Pop-up card is premium (real logo-style header, soft shadow, proper type hierarchy), placed above the caption zone. Caption at chest level.",
+   "how": "look at real frames of this style and compare to the recipe"
+  }
+ ]
+}

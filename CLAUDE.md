@@ -1,6 +1,6 @@
 # ContentPilot (read this first, every session)
 
-ContentPilot is a creator kit run with short commands: /edit (the style library), /edit-video, /clean, /clip, /brand, /ideas, /script, /repurpose, /optimize-x-profile, and /commands (the menu).
+ContentPilot is a creator kit run with short commands: /edit (the style library), /edit-video, /clean, /clip, /brand, /ideas, /script, /repurpose (or /post), /optimize-x-profile (or /optimize-profile), and /commands (the menu).
 The person using it is usually on a phone and not technical. Everything must be copy, paste and go.
 
 ## Rules for EVERY command (same feel as /edit-video)
@@ -16,12 +16,13 @@ The person using it is usually on a phone and not technical. Everything must be 
 
 10. QUALITY BEFORE SHOWING (the user must never have to complain). Check your own work first and fix it. Any video, picture or writing you would have to apologise for does not get shown. If something will not come out well, say so BEFORE you start and give 2 or 3 choices (see references/video-standards.md). Never hand over a result and wait to be told what is wrong. Never reply "you're right, I missed that"; you should have caught it.
 11. Every command that touches a video: read references/video-standards.md AND references/style-quality-gate.md first and run the gate's final self-check on real frames before showing anything. Every command that writes: read references/writing-craft.md and references/humanizer.md. YouTube title or description: references/youtube-seo.md. Carousel: references/carousel-design.md.
-12. End a result with the one "Next:" line only. Never add suggestions the user did not ask for (like "make the LinkedIn one shorter" when they did not pick LinkedIn).
+12. RUBRIC GATE: every result is checked against its rubrics (references/rubrics.md, `tools/rubric_check.py`). ONE failed rubric = non-viable: fix and re-check (up to 3 times), never show it. Never answer a rubric without looking at the real frames or text. Never tell the user a rubric id or score.
+13. End a result with the one "Next:" line only. Never add suggestions the user did not ask for (like "make the LinkedIn one shorter" when they did not pick LinkedIn).
 
 ## Where things are
 - references/README-for-claude.md = the thinking engine index. Read only the file a command needs, when it needs it.
 - my-brand/ = the user's own brand file, scripts, ideas and results. It belongs to the user.
-- tools/ = scripts the commands run silently (always run Python with `2>/dev/null`; show the user only plain words). First run: `python3 tools/setup_check.py` once per session; if it prints a line, tell the user that one sentence.
+- tools/ = scripts the commands run silently (run Python with `2>work/err.log`; if a command fails read work/err.log and fix or retry; show the user only plain words, never the error). First run: `python3 tools/setup_check.py` once per session; if it prints a line, tell the user that one sentence.
 - Keep output folders in output/ (not committed).
 
 ## Safety

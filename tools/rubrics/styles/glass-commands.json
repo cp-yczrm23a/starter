@@ -1,0 +1,84 @@
+{
+ "name": "Glass Commands",
+ "slug": "glass-commands",
+ "cutout": true,
+ "tile": false,
+ "caption_box": null,
+ "palette": [],
+ "needs_graphics": true,
+ "rubrics": [
+  {
+   "id": "S01",
+   "rule": "Background and light match the recipe: Cut me out. Airy peach-and-blue light behind me.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S02",
+   "rule": "Signature graphics are present and built as the recipe says: A dark command bar at the bottom that always reads the video's topic. Glass widgets float in, a checklist ticks itself, a giant caption sits behind my head, a digital zoom with REC corners, and a hand-drawn scribble.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S03",
+   "rule": "Captions follow the recipe: Use the command bar and widgets instead of normal captions.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S04",
+   "rule": "Caption box colour and text colour are exactly the recipe's and the same in all three shapes",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S05",
+   "rule": "4:3 and 16:9 layout follows the recipe: Me on the right, widgets and checklist on the left, command bar bottom centre.",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "4:3",
+    "16:9"
+   ]
+  },
+  {
+   "id": "S06",
+   "rule": "9:16 layout follows the recipe above, with her at her natural filmed framing and the 9:16 safe zones kept",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "9:16"
+   ]
+  },
+  {
+   "id": "S07",
+   "rule": "Only the recipe's colours appear (plus the buyer's brand colours, black, white and greys)",
+   "how": "element colours in every layout file",
+   "auto": "palette"
+  },
+  {
+   "id": "S08",
+   "rule": "Only fonts from tools/fonts/ appear",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S09",
+   "rule": "Matches previews/glass-commands.jpg in background, layout and kind of pop-up; the blue silhouette is never copied, resized to or repositioned for",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S10",
+   "rule": "Background is changed to the style's own (cutout used) and the cutout is clean",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S11",
+   "rule": "The style's signature element is visible at least once in every 5 seconds and never idle or frozen",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S12",
+   "rule": "The look is the same from the first frame to the last (no style drift, no changed colours or fonts half-way)",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S13",
+   "rule": "House rule: Caption sits at chest zone, never at the very bottom (stay above the UI zone). Frosted bar fully inside the frame.",
+   "how": "look at real frames of this style and compare to the recipe"
+  }
+ ]
+}

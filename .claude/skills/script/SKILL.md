@@ -5,18 +5,27 @@ description: Use for /script. Writes TWO script options in different shapes (wit
 
 # /script
 
-Follow CLAUDE.md. Read references/script-frameworks.md, references/hook-frameworks.md (section 1), references/hook-scorecard.md and my-brand/brand.md.
+Follow CLAUDE.md. Read references/scriptwriting-rules.md FIRST (Victoria's rules; they beat everything below), then references/script-frameworks.md, references/hook-frameworks.md (section 1), references/hook-scorecard.md and my-brand/brand.md.
 
 ## Questions: ONE per message, max 3, skip any you already know (for example from /ideas)
-1. "What's the video about? One line."
+1. "What's the video about? One line." Skip this when /ideas already picked an idea (a bare number like "1" is the pick; use that idea and explain its outlier number in plain words, e.g. "did 11x better than this channel's usual video").
 2. "How long, and where will it go?" 1 Short, 30 to 60 seconds (TikTok, Reels, Shorts) 2 Mid, 2 to 4 minutes (Instagram, LinkedIn, X video) 3 Long, 8 to 12 minutes (YouTube)
-   Word counts at 150 to 160 words a minute: Short 75 to 160, Mid 300 to 640, Long 1,200 to 1,900.
+   Word counts: Short 80 to 150, Mid 400 to 650 (2 to 4 minutes), Long 900 to 1,500 minimum. Hit the range and MEASURE the word count before showing. Mark a (default) on length, the draft pick and the hook pick; number every question.
 3. "Got a story, a result or an example you want in it? Type it, or say skip." (skip = use brand.md's proof bank; otherwise write [FILL: ...])
 
 ## Research
 ONE web research pass for current facts (tool names, prices, dates, what changed recently). Keep the links for the Sources line. Never use a fact you didn't find.
 
 Before delivering, check the script against the memory checklist in references/script-frameworks.md (place, person, one emotion, action, specific detail, stakes, change, one takeaway, rhythm) and fix what is missing. Sources go ONLY in the Sources line, never in the spoken lines.
+
+## Outline first (Mid and Long): never a silent dump
+Show a short plain-English outline (5 to 8 lines: hook, each point, the turn, the ending) and WAIT for a "yes" before writing the full drafts. Only Short scripts skip the outline.
+
+## Hard bans for EVERY draft, A and B
+- Never print the opening hook sentence twice (once as a standalone hook and again as sentence 1 of the body).
+- Never "First... Second... Third..." and never "Teach it in 3 steps". Link steps with "but", "so", "which means".
+- "Imagine if" only as the very first line.
+- Vary sentence length, mostly short (no hard word cap).
 
 ## Pick two frameworks (different shapes)
 Script A = best match. Script B = best match from a different shape (default But Then, unless A is already a story). Short uses only: But Then, Problem-Mechanism-Cause-Reframe, Hook-Proof-Steps-Payoff, List with Escalation. Mid = the short beats plus 1 to 2 extra beats and ONE re-hook in the middle.
@@ -68,3 +77,6 @@ If 2: show 3 hooks from DIFFERENT patterns, all 13+, one line each on why it wor
 Next: "Film it, put the video in your Drive folder, paste the link and type /clean. I'll check it against this script and keep your best take of every line. Then /edit-video if you want it styled."
 
 Never: use tables or boxes, make the subject a child or a metaphor the user didn't ask for, promise something and not show it, write one script only, write a long script for a Short, ask more than 3 questions, open with "In this video", invent stats, or show the scoring.
+
+## Rubric gate (mandatory before showing anything)
+Save the draft to work/draft.txt and run `python3 tools/rubric_check.py text work/draft.txt --skill script --answers work/text_answers.json`. Answer every LOOK rubric (see tools/text_rubrics.py) with evidence only after really checking. Any FAIL = rewrite and re-check, up to 3 times; never show a draft that is not VIABLE. Never show the buyer rubric ids or scores.

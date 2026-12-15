@@ -35,7 +35,6 @@ Plain-English labels to show the user (never codes):
 **Case-Study Teardown.** What it is (a real post, video, product or profile; never a real person's private info) > what it did right (3 things) > what it missed (1 or 2) > the copy-this-today lesson. Use public examples only, with the link.
 
 ## Every script
-- Time | What I say | What's on screen (a table).
 - Hook first (scored 13+ on the hook scorecard), with Say / On screen / First frame.
 - A re-hook near the middle for Mid and Long.
 - End on the payoff and ONE call to action from brand.md.

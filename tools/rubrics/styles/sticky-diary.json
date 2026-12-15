@@ -1,0 +1,80 @@
+{
+ "name": "Sticky Diary",
+ "slug": "sticky-diary",
+ "cutout": false,
+ "tile": true,
+ "caption_box": null,
+ "palette": [
+  "#a3365a",
+  "#c24a6f",
+  "#ffb3d1",
+  "#ffe45c"
+ ],
+ "needs_graphics": true,
+ "rubrics": [
+  {
+   "id": "S01",
+   "rule": "Background and light match the recipe: as in the recipe",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S02",
+   "rule": "Signature graphics are present and built as the recipe says: as in the recipe",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S03",
+   "rule": "Captions follow the recipe: as in the recipe",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S04",
+   "rule": "Caption box colour and text colour are exactly the recipe's and the same in all three shapes",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S05",
+   "rule": "9:16 layout follows the recipe above, with her at her natural filmed framing and the 9:16 safe zones kept",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "9:16"
+   ]
+  },
+  {
+   "id": "S06",
+   "rule": "Only the recipe's colours appear (plus the buyer's brand colours, black, white and greys)",
+   "how": "element colours in every layout file",
+   "auto": "palette"
+  },
+  {
+   "id": "S07",
+   "rule": "Only these fonts appear: Instrument Serif",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S08",
+   "rule": "Matches previews/sticky-diary.jpg in background, layout and kind of pop-up; the blue silhouette is never copied, resized to or repositioned for",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S09",
+   "rule": "Her real background stays (no cutout); no cutout artefacts anywhere",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S10",
+   "rule": "The style's signature element is visible at least once in every 5 seconds and never idle or frozen",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S11",
+   "rule": "The look is the same from the first frame to the last (no style drift, no changed colours or fonts half-way)",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S12",
+   "rule": "House rule: The box carrying her is centred in the frame with equal margins. Background is a rich rose gradient with a faint paper texture, soft vignette, scattered tape and doodles; never a flat colour.",
+   "how": "look at real frames of this style and compare to the recipe"
+  }
+ ]
+}

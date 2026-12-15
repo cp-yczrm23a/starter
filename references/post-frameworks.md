@@ -18,10 +18,10 @@ The hook must fit before "...see more": about 140 characters and 3 lines on a ph
 3 title options: most important words first, under 70 characters, branding at the end. Description: the first 2 lines (about 150 characters) say what the viewer gets, in words people search. Chapters: start at 00:00, at least 3, each at least 10 seconds, ONLY from real timestamps in the edited video (never guess).
 
 ## Instagram caption
-Search words in the first line. Up to 5 specific hashtags. No generic tags like #reels.
+No hashtags. Search words in the first line.
 
 ## TikTok caption
-The search phrase in the first line, matching the on-screen text. A few relevant hashtags.
+The search phrase in the first line, matching the on-screen text. No hashtags.
 
 ## Quality gates (run ALL silently on every piece)
 1. Platform checklist above passes.

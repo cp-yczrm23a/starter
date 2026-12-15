@@ -14,7 +14,7 @@ Numbers below are common guidance from creator-tool vendors and YouTube's own he
 3. **One main link and one reason to click:** "Free <thing>: <link>" (only links from brand.md). One link first, others below.
 4. **Chapters:** only from real timestamps. Start at 0:00, at least 3 chapters, each at least 10 seconds apart, each title a short plain keyword phrase ("Why one message wins"). If no timestamps exist: [FILL: chapters, need the edited video].
 5. **Short about line:** 1 to 2 sentences on who the channel is for, from brand.md.
-6. **Hashtags:** 3 at most, at the very end, relevant. No tag stuffing, no keyword lists.
+6. **Hashtags:** none. Put the search words in the first line instead.
 - Total: 150 to 400 words is plenty. Unique for every video, never pasted from another.
 - Say the main phrase 2 to 3 times naturally in the whole text, and use the words people actually say. Never repeat it to game search: if it reads like a list of keywords, rewrite it.
 - No credits lines about where the structure came from. No "link in bio" (it is YouTube).

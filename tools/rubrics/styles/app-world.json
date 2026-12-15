@@ -1,0 +1,84 @@
+{
+ "name": "App World",
+ "slug": "app-world",
+ "cutout": false,
+ "tile": true,
+ "caption_box": null,
+ "palette": [],
+ "needs_graphics": true,
+ "rubrics": [
+  {
+   "id": "S01",
+   "rule": "Background and light match the recipe: Soft lilac background.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S02",
+   "rule": "Signature graphics are present and built as the recipe says: My video plays inside a phone mock-up. The phone screen switches to the app feed, with me in a small round picture-in-picture. A checklist ticks on my words; a toast pops up.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S03",
+   "rule": "Captions follow the recipe: Inside the phone, dark rounded caption.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S04",
+   "rule": "Caption box colour and text colour are exactly the recipe's and the same in all three shapes",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S05",
+   "rule": "4:3 and 16:9 layout follows the recipe: Phone on the left, checklist on the right.",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "4:3",
+    "16:9"
+   ]
+  },
+  {
+   "id": "S06",
+   "rule": "9:16 layout follows the recipe above, with her at her natural filmed framing and the 9:16 safe zones kept",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "9:16"
+   ]
+  },
+  {
+   "id": "S07",
+   "rule": "Only the recipe's colours appear (plus the buyer's brand colours, black, white and greys)",
+   "how": "element colours in every layout file",
+   "auto": "palette"
+  },
+  {
+   "id": "S08",
+   "rule": "Only fonts from tools/fonts/ appear",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S09",
+   "rule": "Matches previews/app-world.jpg in background, layout and kind of pop-up; the blue silhouette is never copied, resized to or repositioned for",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S10",
+   "rule": "Her real background stays (no cutout); no cutout artefacts anywhere",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S11",
+   "rule": "The style's signature element is visible at least once in every 5 seconds and never idle or frozen",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S12",
+   "rule": "The look is the same from the first frame to the last (no style drift, no changed colours or fonts half-way)",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S13",
+   "rule": "House rule: Must look like previews/app-world.jpg: soft pink-to-lilac gradient, slightly tilted phone, a floating white checklist card (pink ticks, last item grey), heading with an italic magenta word. Never a flat lilac background.",
+   "how": "look at real frames of this style and compare to the recipe"
+  }
+ ]
+}

@@ -34,3 +34,6 @@ Then ask: "Want changes? Say which part."
 Next: "/ideas to find what to post, or /script if you already have a topic."
 
 Never: invent an X category, give generic advice that doesn't cite a rule, write for platforms other than X, or post anything to their account.
+
+## Rubric gate (mandatory before showing anything)
+Save the draft to work/draft.txt and run `python3 tools/rubric_check.py text work/draft.txt --skill optimize-x-profile --answers work/text_answers.json`. Answer every LOOK rubric (see tools/text_rubrics.py) with evidence only after really checking. Any FAIL = rewrite and re-check, up to 3 times; never show a draft that is not VIABLE. Never show the buyer rubric ids or scores.

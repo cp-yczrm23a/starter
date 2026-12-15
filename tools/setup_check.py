@@ -2,10 +2,10 @@
 """ContentPilot first-run check for /clean, /clip and /ideas.
 Silent when everything is ready. Installs what is missing. If it cannot,
 the LAST printed line is the one plain sentence to tell the user."""
-import importlib, platform, shutil, subprocess, sys
+import importlib, os, platform, shutil, subprocess, sys
 
-PKGS = {"faster_whisper": "faster-whisper", "cv2": "opencv-python-headless",
-        "numpy": "numpy", "PIL": "pillow", "gdown": "gdown", "yt_dlp": "yt-dlp", "pymatting": "pymatting"}
+PKGS = {"faster_whisper": "faster-whisper==1.2.1", "cv2": "opencv-python-headless",
+        "numpy": "numpy", "PIL": "pillow", "gdown": "gdown", "yt_dlp": "yt-dlp", "pymatting": "pymatting", "mediapipe": "mediapipe"}
 
 def missing():
     out = []
@@ -34,17 +34,49 @@ def main():
             return 1
     need = missing()
     if need:
-        try:
-            subprocess.run([sys.executable, "-m", "pip", "install", "-q", *need],
-                           capture_output=True, text=True, timeout=1500)
-        except Exception:
-            pass
+        # Try normal install, then --user, then --break-system-packages, then a private .venv.
+        net_error = False
+        for extra in ([], ["--user"], ["--break-system-packages"]):
+            try:
+                r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", *extra, *need],
+                                   capture_output=True, text=True, timeout=1500)
+                out = (r.stdout or "") + (r.stderr or "")
+                if any(k in out for k in ("Connection", "Temporary failure", "Name or service", "timed out", "SSLError")):
+                    net_error = True
+            except Exception:
+                pass
+            if not [p for p in missing() if p != "yt-dlp"]:
+                break
+        else:
+            try:
+                subprocess.run([sys.executable, "-m", "venv", ".venv"], capture_output=True, timeout=300)
+                vp = ".venv/bin/python3" if platform.system() != "Windows" else ".venv\\Scripts\\python.exe"
+                subprocess.run([vp, "-m", "pip", "install", "-q", *need], capture_output=True, timeout=1500)
+            except Exception:
+                pass
         # yt-dlp and gdown are nice-to-have; the others are required
-        still = [p for p in missing() if p not in ("yt-dlp",)]
-        if still:
-            print("I couldn't finish setting up. Please check your internet and say 'try again'.")
+        still = [p for p in missing() if p not in ("yt-dlp", "gdown")]
+        if still and not os.path.exists(".venv"):
+            if net_error:
+                print("I couldn't finish setting up. Please check your internet and say 'try again'.")
+            else:
+                print("Setup hit a problem on this machine. I'm trying another way.")
             return 1
+    ensure_face_model()
     return 0
+
+def ensure_face_model():
+    """Face model used by tools/visual_qa.py (the layout check). Silent; the check falls back if it cannot download."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    dest = os.path.join(here, "models", "face_detection_yunet_2023mar.onnx")
+    if os.path.exists(dest):
+        return
+    try:
+        import urllib.request
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        urllib.request.urlretrieve("https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx", dest)
+    except Exception:
+        pass
 
 def network_line():
     """Return one plain sentence if YouTube or Google Drive can't be reached, else ''."""

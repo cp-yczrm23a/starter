@@ -1,0 +1,89 @@
+{
+ "name": "Newsroom",
+ "slug": "newsroom",
+ "cutout": true,
+ "tile": false,
+ "caption_box": null,
+ "palette": [],
+ "needs_graphics": true,
+ "rubrics": [
+  {
+   "id": "S01",
+   "rule": "Background and light match the recipe: Cut me out. A navy gradient background with faint vertical studio lines, and a cool blue light on one side of me.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S02",
+   "rule": "Signature graphics are present and built as the recipe says: A blinking red 'LIVE TIP' tag top left. A blue 'ON SCREEN' panel above my head shows the number in big white and the label in yellow. A yellow ticker scrolls along the very bottom edge of the frame with every step, in every shape, under the caption/lower-third, never on the chest.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S03",
+   "rule": "Captions follow the recipe: A news lower-third: red 'TIP #' box, then a white bar with my words in navy, key words in red.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S04",
+   "rule": "Caption box colour and text colour are exactly the recipe's and the same in all three shapes",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S05",
+   "rule": "4:3 and 16:9 layout follows the recipe: Panel on the left, me on the right, ticker across the bottom.",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "4:3",
+    "16:9"
+   ]
+  },
+  {
+   "id": "S06",
+   "rule": "9:16 layout follows the recipe above, with her at her natural filmed framing and the 9:16 safe zones kept",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "9:16"
+   ]
+  },
+  {
+   "id": "S07",
+   "rule": "Only the recipe's colours appear (plus the buyer's brand colours, black, white and greys)",
+   "how": "element colours in every layout file",
+   "auto": "palette"
+  },
+  {
+   "id": "S08",
+   "rule": "Only fonts from tools/fonts/ appear",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S09",
+   "rule": "Matches previews/newsroom.jpg in background, layout and kind of pop-up; the blue silhouette is never copied, resized to or repositioned for",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S10",
+   "rule": "Background is changed to the style's own (cutout used) and the cutout is clean",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S11",
+   "rule": "The style's signature element is visible at least once in every 5 seconds and never idle or frozen",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S12",
+   "rule": "The look is the same from the first frame to the last (no style drift, no changed colours or fonts half-way)",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S13",
+   "rule": "House rule: Caption obeys the gate in ALL shapes (2 to 3 words, 50%, off the body in 4:3/16:9). The yellow tip bar sits at the very bottom edge, under the caption.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S14",
+   "rule": "House rule: Caption box colour is the same in every shape; the yellow ticker never repeats the words in the blue card.",
+   "how": "look at real frames of this style and compare to the recipe"
+  }
+ ]
+}

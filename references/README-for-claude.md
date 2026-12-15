@@ -19,3 +19,6 @@ Read ONLY the file the current command needs.
 Files in this folder: idea-engine.md, script-frameworks.md, hook-frameworks.md, hook-scorecard.md, post-frameworks.md, profile-scorecard.md, profile-examples.md, x-categories.md, evidence-index.md.
 
 House rules for all writing: plain words, short lines, specific over vague, no invented facts, one idea and one call to action per piece.
+
+- rubrics.md: the pass/fail gate for every result (video, clip, clean, cutout, blur, background, script, posts, ideas, brand, profile). One failed rubric = non-viable. Run tools/rubric_check.py. Rebuild with tools/rubrics/export_md.py.
+- scriptwriting-rules.md: Victoria's script rules (read first by /script).

@@ -1,0 +1,90 @@
+{
+ "name": "Golden Window",
+ "slug": "golden-window",
+ "cutout": true,
+ "tile": false,
+ "caption_box": "dark",
+ "palette": [],
+ "needs_graphics": true,
+ "rubrics": [
+  {
+   "id": "S01",
+   "rule": "Background and light match the recipe: Cut me out. Turn the wall warm orange and add soft window-shaped light (a 2x2 window, blurred) falling across it. Golden key light on me.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S02",
+   "rule": "Signature graphics are present and built as the recipe says: One elegant serif headline at the top in white with a strong soft shadow.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S03",
+   "rule": "Captions follow the recipe: Dark brown box (90%), white Playfair Display Bold, key words golden.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S04",
+   "rule": "Caption box colour is dark in this shape (the same in all three shapes)",
+   "how": "caption box fill in every layout file",
+   "auto": "caption_colour"
+  },
+  {
+   "id": "S05",
+   "rule": "4:3 and 16:9 layout follows the recipe: Me on the right, headline top left.",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "4:3",
+    "16:9"
+   ]
+  },
+  {
+   "id": "S06",
+   "rule": "9:16 layout follows the recipe above, with her at her natural filmed framing and the 9:16 safe zones kept",
+   "how": "look at real frames of this style and compare to the recipe",
+   "shapes": [
+    "9:16"
+   ]
+  },
+  {
+   "id": "S07",
+   "rule": "Only the recipe's colours appear (plus the buyer's brand colours, black, white and greys)",
+   "how": "element colours in every layout file",
+   "auto": "palette"
+  },
+  {
+   "id": "S08",
+   "rule": "Only these fonts appear: Playfair Display",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S09",
+   "rule": "Matches previews/golden-window.jpg in background, layout and kind of pop-up; the blue silhouette is never copied, resized to or repositioned for",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S10",
+   "rule": "Background is changed to the style's own (cutout used) and the cutout is clean",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S11",
+   "rule": "The style's signature element is visible at least once in every 5 seconds and never idle or frozen",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S12",
+   "rule": "The look is the same from the first frame to the last (no style drift, no changed colours or fonts half-way)",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S13",
+   "rule": "House rule: Looks like she filmed in front of real windows: warm daylight, window frames with proper depth (mullions, sill, soft light spill and blur), her own face lit warmly. Text is dark on light areas or white on dark areas with a shadow; never mid-tone on mid-tone.",
+   "how": "look at real frames of this style and compare to the recipe"
+  },
+  {
+   "id": "S14",
+   "rule": "House rule: Must look like previews/golden-window.jpg: orange wall with a soft, skewed 2x2 patch of sunlight (mullion shadows), vignette. Do NOT draw a real window. Headline sits on the dark part, never on the lit patch.",
+   "how": "look at real frames of this style and compare to the recipe"
+  }
+ ]
+}
