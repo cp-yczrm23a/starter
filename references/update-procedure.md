@@ -9,4 +9,6 @@ Steps (plain git, no scripts from the internet):
 4. Add `work/`, `output/`, `node_modules/`, `__pycache__/`, `tools/selfie_segmenter.tflite` to `.gitignore` if missing.
 5. Run `python3 tools/setup_check.py 2>/dev/null`.
 6. Save to the main branch (commit and push).
-7. Reply in plain words only: "ContentPilot is updated."
+7. Reply in plain words only, never mention repos, folders, git, files or "my-settings" (it may not exist, that is fine, say nothing about it):
+   - If something changed: "ContentPilot is updated. Your brand and settings are exactly as you left them."
+   - If nothing differed (already current, including brand-new copies that have not set up their brand yet): "You are already on the latest version of ContentPilot, so there is nothing to update." Add nothing else.
