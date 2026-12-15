@@ -47,6 +47,29 @@ def not_all_long_sentences(t):
     return (short >= 0.4 and mx <= 35), f"{short:.0%} short sentences, longest {mx} words"
 def has_but_therefore(t):
     n = len(re.findall(r"(?i)\b(but|so|which means|that's why|because)\b", t)); return n >= 3, f"{n} but/so links"
+STOCK=r"(?i)\b(game[- ]changer|unlock(ing|s)?|revolutionary|delve|in today'?s (fast[- ]paced )?world|let'?s dive in|here'?s the thing|buckle up|you won'?t believe|in this video)\b"
+def no_stock_words(t):
+    m=re.findall(STOCK,t); return not m, f"stock or banned words: {[x[0] if isinstance(x,tuple) else x for x in m][:3] or 'none'}"
+def no_page_only_punct(t):
+    spoken=re.sub(r"(?m)^\s*(\*|_|Sources:|Next:|About ).*$","",t)
+    semi=spoken.count(";"); br=len(re.findall(r"\((?!FILL)",spoken)); colon=len(re.findall(r"\?\s*[A-Z][^.!?]{0,12}[:]",spoken))
+    return semi==0 and br==0, f"{semi} semicolons, {br} brackets in spoken lines"
+def uses_contractions(t):
+    w=len(re.findall(r"\b[\w'’-]+\b",t)); c=len(re.findall(r"\b\w+['’](s|re|ve|ll|d|t|m)\b",t)); need=max(1,w//80)
+    return c>=need, f"{c} contractions in {w} words (need {need}+)"
+def claims_have_sources(t):
+    claims=re.findall(r"\b\d[\d,.]*\s?(%|percent|million|billion|thousand)|\b(studies show|research shows|according to)\b",t,re.I)
+    if not claims: return True, "no checkable numbers or studies in the script"
+    ok=bool(re.search(r"(?im)^\s*\W*sources?:.*https?://",t)); return ok, "numbers/studies present and a Sources line with links exists" if ok else "numbers or studies appear but there is no Sources line with links"
+SUPER=r"(?i)\b(best|greatest|amazing|incredible|ultimate|insane|perfect|unbelievable|mind[- ]blowing|life[- ]changing|powerful|stunning)\b"
+def few_superlatives(t):
+    w=len(re.findall(r"\b[\w'’-]+\b",t)); n=len(re.findall(SUPER,t)); lim=max(1,w//60)
+    return n<=lim, f"{n} superlatives in {w} words (limit {lim})"
+def varied_paragraphs(t):
+    ps=[len(p.split()) for p in re.split(r"\n\s*\n",t) if len(p.split())>=6 and not re.match(r"\s*(Sources:|Next:|About |\*|_)",p)]
+    for i in range(len(ps)-2):
+        if max(ps[i:i+3])-min(ps[i:i+3])<=2: return False, f"3 paragraphs in a row of near-equal length ({ps[i:i+3]})"
+    return True, "paragraph lengths vary"
 def x_post_len(t):
     ok = all(len(p.strip()) <= 280 for p in re.split(r"\n\s*---+\s*\n", t) if p.strip()); return ok, "every post 280 characters or fewer" if ok else "a post is over 280 characters"
 def no_invented_numbers(t):
@@ -66,16 +89,32 @@ SKILLS = {
                      ("T31","No 'First... Second... Third...' or 'teach it in 3 steps'",no_first_second_third),
                      ("T32","'Imagine if' only as the very first line",imagine_only_first),
                      ("T33","Short and long sentences mixed (at least 40% short, none over 35 words)",not_all_long_sentences),
-                     ("T34","Has but/so/therefore links between ideas",has_but_therefore)],
+                     ("T34","Has but/so/therefore links between ideas",has_but_therefore),
+                     ("T35","No stock or banned words (game-changer, unlock, delve, let's dive in, here's the thing, in this video...)",no_stock_words),
+                     ("T36","No page-only punctuation in the spoken lines (semicolons, brackets)",no_page_only_punct),
+                     ("T37","Sounds spoken: contractions are used",uses_contractions),
+                     ("T38","Every number or study has a Sources line with links",claims_have_sources),
+                     ("T39","Few superlatives (best, amazing, incredible...): specific facts instead",few_superlatives),
+                     ("T54","Paragraph lengths vary (no three equal-size paragraphs in a row)",varied_paragraphs)],
             "look": [("T40","An outline in plain words was shown and approved BEFORE this script was written (Mid and Long)"),
                      ("T41","The idea picked in /ideas was used without asking 'What's the video about?' again"),
                      ("T42","Length is inside the promised range (Short 80-150 words, Mid 400-650, Long 900-1500 unless the buyer said otherwise); the word count was measured"),
                      ("T43","Hook scored and the best of three chosen; the hook is a claim or a problem, not a greeting"),
                      ("T44","Every point has claim + example + why; a story is told with but/therefore, not 'and then'"),
                      ("T45","Draft B uses a different shape from Draft A, and also obeys every rule"),
-                     ("T46","Victoria's scriptwriting rules (references/scriptwriting-rules.md) were read and followed"),
+                     ("T46","The ContentPilot script rules (references/scriptwriting-rules.md) were read and followed"),
                      ("T47","A teleprompter read-out and a filming list were given"),
-                     ("T48","Questions numbered with a (default) on length, draft pick and hook pick")]},
+                     ("T48","Questions numbered with a (default) on length, draft pick and hook pick"),
+                     ("T49","Structure is Hook, Lead, Body, Open loop, Body, Open loop, Body, CTA (loops by length): the hook is a true claim, the lead says who and why trust, real value comes BEFORE each open loop, and every loop is closed"),
+                     ("T50","Fact ledger done: every number, date, name, price and study was checked against a PRIMARY source found this session; key numbers have two confirmations or are softened; nothing unconfirmed remains"),
+                     ("T51","At least one Illusion of Novelty step is used and TRUE (new reveal, contrast, real urgency, bullseye proof); urgency is not invented"),
+                     ("T52","Read-aloud test: every line sounds like the buyer talking (matches brand.md voice samples), one idea per sentence, nothing about the script itself"),
+                     ("T53","Story beats are but/therefore, the buyer's own real story and proof only; no invented client, result or experience"),
+                     ("T55","Concrete: every beat has a person, object, number, place or exact words; no line could sit in any other video"),
+                     ("T56","One clear emotional shape (low point, turn, better place) and the strongest moment is at or near the end, before a single CTA with a reason"),
+                     ("T57","The hook promises but does not give the answer away; hook, lead and body deliver exactly what the hook promised"),
+                     ("T58","Cold-read test: a stranger would keep watching past 10 seconds and could retell the main point in one sentence"),
+                     ("T59","Fresh Angle: reveal, contrast, clock and receipt were considered; only true ones used; no invented urgency")]},
  "repurpose": {"auto": [("T30","X posts are 280 characters or fewer",x_post_len),
                         ("T31","No 'First... Second... Third...' list",no_first_second_third)],
                "look": [("T40","Only the formats the buyer ticked were written"),

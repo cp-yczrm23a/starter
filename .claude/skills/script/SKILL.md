@@ -5,7 +5,7 @@ description: Use for /script. Writes TWO script options in different shapes (wit
 
 # /script
 
-Follow CLAUDE.md. Read references/scriptwriting-rules.md FIRST (Victoria's rules; they beat everything below), then references/script-frameworks.md, references/hook-frameworks.md (section 1), references/hook-scorecard.md and my-brand/brand.md.
+Follow CLAUDE.md. Read references/scriptwriting-rules.md FIRST (the ContentPilot script rules; they beat everything below), then references/script-frameworks.md, references/hook-frameworks.md (section 1), references/hook-scorecard.md and my-brand/brand.md.
 
 ## Questions: ONE per message, max 3, skip any you already know (for example from /ideas)
 1. "What's the video about? One line." Skip this when /ideas already picked an idea (a bare number like "1" is the pick; use that idea and explain its outlier number in plain words, e.g. "did 11x better than this channel's usual video").
@@ -14,7 +14,7 @@ Follow CLAUDE.md. Read references/scriptwriting-rules.md FIRST (Victoria's rules
 3. "Got a story, a result or an example you want in it? Type it, or say skip." (skip = use brand.md's proof bank; otherwise write [FILL: ...])
 
 ## Research
-ONE web research pass for current facts (tool names, prices, dates, what changed recently). Keep the links for the Sources line. Never use a fact you didn't find.
+Research pass: find current facts AND their primary sources (official pages, the original study). Build the claim ledger from section 5 of references/scriptwriting-rules.md and verify every claim before drafting. Keep the links for the Sources line. Never use a fact you didn't find.
 
 Before delivering, check the script against the memory checklist in references/script-frameworks.md (place, person, one emotion, action, specific detail, stakes, change, one takeaway, rhythm) and fix what is missing. Sources go ONLY in the Sources line, never in the spoken lines.
 
