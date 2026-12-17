@@ -684,12 +684,12 @@ def main():
     v.add_argument("--storyboard-layouts"); v.add_argument("--masks"); v.add_argument("--brand"); v.add_argument("--small-copy")
     v.add_argument("--expected-duration", type=float)
     l = sub.add_parser("list"); l.add_argument("name")
-    t = sub.add_parser("text"); t.add_argument("file"); t.add_argument("--skill", required=True)
+    t = sub.add_parser("text"); t.add_argument("file"); t.add_argument("--skill", required=True); t.add_argument("--answers")
     a = ap.parse_args()
     if a.cmd == "list": cmd_list(a)
     elif a.cmd == "video": cmd_video(a)
     else:
-        sys.path.insert(0, HERE); import text_rubrics; text_rubrics.run(a.file, a.skill)
+        sys.path.insert(0, HERE); import text_rubrics; text_rubrics.run(a.file, a.skill, a.answers)
 
 
 if __name__ == "__main__":
